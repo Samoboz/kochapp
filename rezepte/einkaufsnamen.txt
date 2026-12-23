@@ -1,0 +1,115 @@
+- | Wasser, Mineralwasser, Eiswürfel, Spargelsud, Kochwasser, Nudelwasser, Läuterzucker, Mehlschwitze, Mehlbutter, Sauerteig, Kirschwasser, Kandierte Früchte, Orangeat, Zitronat, Sukkade, Wasserkastanie, Wild, Rehfleisch, Hirschfleisch, Wildschwein, Wildfleischteile, Hase, Rehrücken, Hirschkeule, Wildfleisch, Hirsch, Reh, Rehkeule, Kaninchen, Kaninchenkeule, Kaninchenrücken, Wachtel, Wachteln, Taube, Fasan, Miesmuschel, Jakobsmuschel, Venusmuschel, Muscheln, Muschel, Auster, Austern, Weinbergschnecke, Herzmuschel, Tintenfisch, Calamari, Oktopus, Kalmar, Sepia, Pulpo, Kaviar, Forellenkaviar, Lachskaviar, Fischrogen, Bratensaft, Kalbsbries, Niere, Kalbsniere, Schweineniere, Rinderzunge, Herz, Innereien, Leber, Kalbsleber, Schweineleber, Rinderleber, Geflügelleber, Hühnerleber, Entenleber, Gänseleber, Rinderknochen, Suppenknochen, Knochen, Knochenmark, Rindernierenfett, Talg, Bier-Teig, Crêpeteig, Pfannkuchenteig, Pfannkuchen, Palatschinken, Salziger Crêpeteig
+Salz | Salz, Meersalz, Gewürzsalz
+Pfeffer | Pfeffer, Pfefferkörner, Rosa Pfefferkorn, Szechuanpfeffer, Langer Pfeffer
+Chili | Chili, Chilischote, Peperoni
+Thymian | Thymian, Gewürzthymian, Zitronenthymian
+Rosmarin | Rosmarin
+Minze | Minzen, Minze, Pfefferminze
+Kräuter | Kräuter, Küchenkräuter, Kräuter und Gewürze, Kräuter der Provence, Salbei, Estragon, Kerbel, Liebstöckel, Majoran, Oregano, Bohnenkraut, Sommer-Bohnenkraut, Zitronenmelisse, Kräutermischung, Gartenkräuter, Bouquet garni, Gartenkresse, Kresse, Lavendel, Lorbeerblatt, Lorbeer
+Dill | Dill
+Gewürze | Muskat, Muskatnuss, Macis, Zimt, Kreuzkümmel, Kümmel, Gewürznelke, Nelke, Piment, Wacholder, Safran, Kardamom, Anis, Sternanis, Galgant, Laos, Fenchelsamen, Paprikapulver, Rosenpaprika, Garam Masala, Bockshornklee, Lebkuchengewürz, Spekulatiusgewürz, Kurkuma, Cayennepfeffer, Chilipulver, Schwarzkümmel, Sumach, Currypulver, Curry, Vanille, Vanilleschote, Vanillemark, Vanillemark gewinnen, Senfkörner, Senfpulver, Knoblauchpulver, Gewürz, Gewürze, Fünfgewürz, Brotgewürz, Asant, Koriandersamen, Ras el-Hanout, Currypaste, Gewürzpasten, Indonesisches Lorbeerblatt
+Backpulver | Backpulver, Natron, Hirschhornsalz, Pottasche
+Backzutaten | Sahnesteif, Tortenguss, Gelatine, Blattgelatine, Agar-Agar, Lebensmittelfarbe, Bittermandelaroma, Butter-Vanille-Aroma, Rosenwasser, Löffelbiskuit, Biskuitboden, Tortenboden, Amaretti, Kakaopulver, Schokoraspel, Marzipan
+Zitronen | Zitronenabrieb, Abrieb von Zitrusfrüchten, Lime Juice
+Limetten | Limettenabrieb, Limettensaft, Kaffirlimette
+Orangen | Orangenabrieb, Kumquat
+Zucker | Kandis
+Honig | Sirup, Zuckersirup, Zuckerrübensirup, Ahornsirup, Agavendicksaft, Melasse
+Butter | Fett, Butterschmalz, Ghee
+Öl | Pflanzliche Öle, Öl, Maiskeimöl, Frittieröl, Traubenkernöl, Distelöl, Erdnussöl, Walnussöl, Haselnussöl, Mandelöl, Kokosfett, Kokosöl
+Eier | Ei, Hühnerei, Eiern, Eigelb, Eidotter, Dotter, Eiklar, Eischnee, Eiweiß
+Sahne | Schlagobers, Obers, Rahm, Sahnehaube
+Crème fraîche | Crème double, Crème légère
+Quark | Topfen, Schichtkäse
+Käse | Manchego, Appenzeller, Le Gruyère, Gruyère, Fontina, Comté, Greyerzer, Provolone, Taleggio, Cheshire, Käsesorten
+Ziegenkäse | Picandou, Ziegenfrischkäse
+Blauschimmelkäse | Stilton
+Mehl | Grünkern, Buchweizen, Dinkel, Roggen, Mandelmehl
+Speisestärke | Stärkemehl, Saucenbinder, Tapioka
+Couscous | Maisgrieß, Polentagrieß, Grieß, Weizengrieß, Hartweizengrieß, Graupe, Graupen, Gerste, Rollgerste, Amaranth
+Pudding | Puddingpulver, Vanillepuddingpulver
+Paniermehl | Brösel, Semmelmehl, Zwiebackbrösel
+Hefe | Germ
+Haferflocken | Haferkleie, Hafermehl
+Reis | Reissorten, Rundkornreis, Klebreis, Duftreis, Milchreis
+Nudeln | Lasagneblätter, Lasagne, Cannelloni, Orecchiette, Nudelsorten, Bandnudelsorten, Fettuccine, Pappardelle, Nudelteig
+Asianudeln | Asiatische Nudelsorten, Reispapier
+Brot | Pita, Fladenbrot, Vollkornbrot
+Brötchen | Brioche, Geröstete Brotwürfel, Croutons, Brotwürfel
+Wraps | Taco-Schalen
+Pizzateig | Strudelteig, Yufkateig, Wan-Tan-Teig, Brickteig, Quicheteig, Brotteig, Frühlingsrollenteig
+Kartoffeln | Erdapfel, Erdäpfel, Vorwiegend festkochend, Festkochend, Mehligkochend, Kartoffelteig, Kartoffelknödelteig
+Zwiebeln | Zwiebelringe
+Knoblauch | Knoblauchzehe, Knoblauchzehen
+Kräuter | Bärlauch
+Möhren | Gelbe Rübe
+Sellerie | Sellerieknolle, Selleriestange
+Gemüsemischung | Gemüse, Wurzelgemüse, Röstgemüse, Pastinake, Schwarzwurzel, Topinambur, Wurzelpetersilie, Petersilienwurzel, Artischocke, Artischocken, Artischockenherz, Artischockenherzen, Artischockenboden, Steckrübe, Mairübe, Kohlrübe, Teltower Rübchen, Sojasprosse, Mungbohnensprosse, Senfsprosse, Bambussprosse, Bambussprossen, Sprossen, Sprossenarten
+Tomaten | Tomatenwürfel, Tomatensorten
+Gehackte Tomaten | Pelati, Polpa, Tomaten aus der Dose
+Tomatensoße | Tomatensugo
+Tomatenmark | Paprikamark, Ajvar
+Paprika | Paprikaschote, Paprikaschoten
+Zucchini | Zucchiniblüte, Zucchiniblüten
+Aubergine | Melanzani
+Champignons | Steinpilz, Pilzsorten, Morchel, Trüffel, Pilz, Mu-Err, Egerling, Egerlinge
+Spinat | Mangold, Löwenzahn, Brennnessel, Sauerampfer, Portulak
+Salat | Chicorée, Radicchio, Salatsorten, Brunnenkresse, Chicoree
+Weißkohl | Kraut, Kohl, Kohlsorten
+Rotkohl | Rotkraut
+Blumenkohl | Karfiol, Romanesco
+Fenchel | Fenchelknolle
+Rote Bete | Rübensorten, Rote Rübe, Randen
+Radieschen | Daikon
+Senf | Meerrettich, Kren, Wasabi, Sahnemeerrettich, Senfsorten
+Mais | Mais, Maiskörner, Babymais
+Erbsen | Kaiserschote, Kaiserschoten
+Bohnen, grün | Bohne, Gartenbohne, Stangenbohne, Fisolen, Keniabohnen
+Kidneybohnen | Limabohne, Ackerbohne, Bohnenkerne, Bohnensorten, Puffbohne
+Linsen | Linsensorten
+Bohnen, grün | Sojabohne, Sojabohnen
+Kokosmilch | Kokoscrème, Kokoscreme
+Oliven | Olivenpaste
+Kapern | Kapernbeeren
+Nüsse | Nuss, Macadamianuss, Pekannuss, Mandelblättchen, Mandelstifte, Mandelsplitter, Kemirinuss, Cashewnuss, Marone, Maronen, Esskastanien, Kastanien
+Kerne und Samen | Tahin, Sesampaste, Sesamsamen, Tahini, Mohn
+Äpfel | Apfelsorten, Apfelmus, Apfelkompott, Quitte
+Birnen | Birnensorte
+Saft | Most
+Beerenmischung | Beere, Beeren, Holunderbeere, Preiselbeere, Preiselbeeren
+Johannisbeeren | Stachelbeere
+Aprikosen | Marille, Marillen
+Kiwi | Kiwi
+Rosinen | Rosine, Korinthe, Korinthen, Cranberry, Trockenobst, Berberitze
+Marmelade | Preiselbeerkompott, Powidl
+Hackfleisch | Wurstbrät, Brät, Faschiertes, Kalbsbrät
+Rindfleisch | Rinderschulter, Suppenfleisch, Rinderbrust, Tafelspitz, Hochrippe, Ochsenschwanz, Rinderbacke, Oberschale, Rinderkeule, Rinderfilet, Roastbeef, Steak, Rinderhüfte, Filetsteak, Kalbfleisch, Kalbsfilet, Kalbsschulter, Kalbskeule, Kalbshaxe, Kalbsrücken, Kalbfleischteile, Kalbsbrust, Kalbskotelett
+Gulasch | Rindergulasch, Schweinegulasch
+Schweinefleisch | Fleisch, Haxe, Eisbein, Schweinshaxe, Spanferkel, Schälrippe, Spareribs, Grillfleisch, Minutensteak
+Schinken | Bündnerfleisch, Bresaola
+Speck | Wammerl, Pancetta, Dörrfleisch, Lardo, Schwarte, Speckschwarte
+Salami | Rohwurstsorten, Sucuk, Debreziner, Landjäger, Mettwurst
+Fleischwurst | Brühwurstsorten, Krakauer, Wurst, Pinkel, Kochwurst
+Würstchen | Wienerle
+Bratwurst | Merguez, Weißwurst
+Leberwurst | Kochwurstsorten, Leberpastete, Gänseleberpastete
+Lammfleisch | Lammfleisch, Lammschulter, Lammrücken, Lammfleischteile, Lammhaxe, Hammelfleisch, Lammkarree, Lammkotelett, Lammlachs
+Hähnchenbrust | Hühnerbrust, Hühnerfilet, Hühnerfleisch
+Hähnchen | Hühnerschenkel, Hühnerflügel, Hühnerkeule, Poularde, Stubenküken, Hühnerklein
+Putenfleisch | Putenfilet, Putenfleisch, Putenoberkeule, Putenkeule, Truthahn
+Ente | Entenfleisch, Entenkeule, Gänsekeule, Gänsebrust
+Fischfilet | Saibling, Karpfen, Fisch, Köhler, Seeteufel, Schellfisch, Stockfisch, Seezunge, Steinbutt, Heilbutt, Barsch, Wolfsbarsch, Viktoriabarsch, Hecht, Wels, Fischarten, Zanderfilet, Seehecht, Tilapia, Red Snapper, Goldbrasse, Merlan, Waller, Surimi
+Lachs | Lachsforelle
+Hering | Sprotte, Bückling, Aal, Räucheraal, Räucherfisch, Anchovis, Sardelle, Sardellen, Sardellenfilet, Sardellenfilets, Sardellenpaste
+Garnelen | Nordseekrabbe, Flusskrebs, Hummer, Krebs, Krebsfleisch, Languste, Kaisergranat, Krabbenfleisch
+Brühe | Dashi, Brühen und Fonds, Demi-glace, Jus, Brühwürfel, Instantbrühe, Gemüsebrühwürfel, Brühpulver, Fischfond, Heller Hühnerfond, Heller Kalbsfond
+Sojasoße | Ketjap Manis, Teriyaki-Sauce
+Soße | Misopaste, Garum, Trasi, Garnelenpaste, Austernsauce, Fischsauce, Relish, Chutney, Mango-Chutney, Worcestersauce, Worcestershiresauce, Tabasco, Tabascosauce, Sambal Ulek, Sambal, Harissa, Chilipaste, Tamarinde, Helle Saucen
+Wein | Champagner, Mirin, Cidre, Passum, Sherry, Marsala, Noilly Prat, Wermut, Madeira, Reiswein, Sekt, Portwein
+Bier | Biersorten, Malzbier
+Spirituosen | Rum, Cognac, Weinbrand, Calvados, Inländer-Rum, Amaretto, Grand Marnier, Crème de Cassis, Gin, Grappa, Cointreau, Obstbrand, Brandy, Pernod, Anisschnaps, Tequila, Kahlúa, Fruchtliköre, Batida de Côco, Himbeergeist, Obstbranntweine, Schnaps
+Kaffee | Kaffee, Espresso
+Tee | Tee
+Kekse | Biskuit, Biskuitteig, Makronen, Streusel
+Eis | Eis
+Proteindrink | Proteinpulver

@@ -1,0 +1,237 @@
+B271000 | Roggenmischbrot | 218 | 7.38 | 41.96 | 0.97
+B311000 | Weizenbrot/Weißbrot | 272 | 8.69 | 50.54 | 2.97
+B511000 | Weizenbrötchen | 280 | 10.09 | 53.97 | 1.81
+B783012 | Weizentortilla | 296 | 8.85 | 46.639 | 7.85
+B821000 | Paniermehl/Semmelbrösel/Semmelmehl | 364 | 11.6 | 67.48 | 3.97
+C118000 | Quinoa weiß, roh | 361 | 12.56 | 59.65 | 6.29
+C119100 | Bulgur (Hartweizen) roh | 353 | 12.4 | 68 | 2
+C133000 | Hafer Flocken | 348 | 13.22 | 53.3 | 6.65
+C148000 | Gerste Graupen | 313 | 10.399 | 62.6 | 1.36
+C214100 | Weizen Mehl, Type 405 | 348 | 10.46 | 71.77 | 0.93
+C219300 | Hartweizen Grieß | 352 | 13.36 | 68.92 | 1.48
+C223100 | Roggen Mehl, Type 815 | 323 | 7.54 | 65.17 | 0.92
+C332000 | Hirse roh | 352 | 11.79 | 67.6 | 3.13
+C346000 | Mais Grieß | 330 | 8.663 | 62.84 | 2.82
+C352000 | Reis poliert, roh | 351 | 7.931 | 77.1 | 0.62
+C424000 | Buchweizen Mehl | 350 | 12.52 | 65.08 | 3.12
+C443000 | Mais Mehl | 330 | 8.663 | 62.84 | 2.82
+C446000 | Mais Stärke | 348 | 0.431 | 85.9 | 0.08
+C453000 | Reis Mehl | 347 | 7.198 | 77.1 | 0.65
+C515000 | Cornflakes gesüßt | 366 | 6.24 | 79.35 | 1.75
+D038000 | Zwieback eifrei | 414 | 11.05 | 72.21 | 7.86
+D072000 | Blätterteig eifrei, roh | 425 | 4.18 | 28.65 | 32.19
+D079000 | Pizzateig (mit Hefe) roh | 246 | 6.47 | 42 | 5.13
+D630400 | Butterkekse/Butterplätzchen (Mürbeteig) | 456 | 7.54 | 68.89 | 16.12
+D651700 | Backoblaten | 334 | 9.53 | 69.58 | 0.85
+D710200 | Löffelbiskuits | 399 | 12.59 | 71.5 | 6.5
+E106100 | Wachtelei roh | 135 | 13.175 | 0.34 | 9
+E111100 | Hühnerei roh | 135 | 13.175 | 0.34 | 9
+E112100 | Hühnerei Eigelb, roh | 345 | 15.6 | 0.21 | 31.3
+E113100 | Hühnerei Eiklar, roh | 42 | 9.9 | 0.41 | 0.03
+E401000 | Teigwaren eifrei, roh | 346 | 12.4 | 68.833 | 1.6
+E432000 | Eierteigwaren roh | 342 | 13.2 | 66.093 | 2
+E609200 | Eierteigwaren Tortellini (Fleischfüllung) getrocknet | 369 | 13.51 | 61.85 | 7.01
+F081100 | Rhabarber roh | 20 | 0.6 | 1.359 | 0.14
+F110100 | Apfel roh | 58 | 0.424 | 11.7 | 0.5
+F110600 | Apfelsaft | 44 | 0.097 | 10.585 | 0
+F130100 | Birne roh | 58 | 0.3 | 13.16 | 0.29
+F203100 | Pfirsich roh | 39 | 0.7 | 8.02 | 0.11
+F211100 | Süßkirsche roh | 70 | 0.9 | 15.33 | 0.31
+F220100 | Pflaume roh | 48 | 0.3 | 10.71 | 0.17
+F301100 | Erdbeere roh | 38 | 0.82 | 5.917 | 0.4
+F302100 | Himbeere roh | 43 | 1 | 5.2 | 0.3
+F304100 | Heidelbeere roh | 61 | 0.5 | 9.7 | 0.6
+F310100 | Weintraube roh | 61 | 0.75 | 12.18 | 0.28
+F501100 | Ananas roh | 46 | 0.5 | 9.4 | 0.1
+F502100 | Avocado roh | 132 | 1.37 | 1.37 | 12.5
+F503100 | Banane roh | 79 | 1.319 | 15.89 | 0.4
+F504400 | Dattel getrocknet | 356 | 2.64 | 79.3 | 0.36
+F506100 | Granatapfel roh | 79 | 0.7 | 16.1 | 0.6
+F516100 | Mango roh | 60 | 0.7 | 12 | 0.45
+F535100 | Wassermelone roh | 35 | 0.6 | 6.96 | 0.4
+F601100 | Zitrone roh | 40 | 0.7 | 3.16 | 0.4
+F603100 | Orange roh | 49 | 1 | 8.85 | 0.2
+F603600 | Orangensaft | 41 | 0.75 | 8.5 | 0
+F840100 | Rosine/Sultanine (Weinbeere getrocknet) | 288 | 2.7 | 61.8 | 1
+F960800 | Cashewnussmus | 623 | 17.6 | 26 | 49.4
+G012902 | Kapern gesäuert, abgetropft | 22 | 2.12 | 0 | 0.42
+G093100 | Suppengrün/Suppenkraut, roh | 33 | 2.154 | 3.4 | 0.335
+G105100 | Kopfsalat roh | 18 | 1.5 | 1.7 | 0.22
+G211100 | Spinat roh | 18 | 2.067 | 0.93 | 0.3
+G250100 | Petersilienblatt roh | 33 | 4.088 | 1.31 | 0.36
+G311100 | Blumenkohl roh | 35 | 2.424 | 5.33 | 0.28
+G312100 | Broccoli roh | 35 | 3.622 | 2.3 | 0.5967
+G321100 | Chinakohl roh | 18 | 1.8 | 1.38 | 0.2
+G322100 | Grünkohl roh | 53 | 4.16 | 3.32 | 0.67
+G331100 | Kohlrabi roh | 28 | 1.94 | 3.88 | 0.16
+G332100 | Rosenkohl roh | 40 | 4.45 | 2.26 | 0.34
+G341100 | Rotkohl roh | 28 | 1.563 | 3.732 | 0.18
+G342100 | Weißkohl roh | 32 | 1.382 | 4.54 | 0.19
+G410100 | Artischocke roh | 44 | 2.4 | 2.69 | 0.12
+G430100 | Gemüsefenchel roh | 27 | 1.4 | 3.43 | 0.2
+G450100 | Spargel roh | 28 | 1.96 | 3.98 | 0.156
+G470100 | Porree/Lauch, roh | 36 | 2.14 | 5 | 0.25
+G480100 | Speisezwiebel roh | 34 | 1.156 | 6.01 | 0.15
+G482100 | Frühlingszwiebel/Lauchzwiebel, roh | 27 | 1.9 | 3 | 0.19
+G485100 | Schalotte roh | 33 | 2 | 3.2 | 0.1
+G490100 | Knoblauch roh | 97 | 6.05 | 3 | 0.42
+G510100 | Aubergine roh | 19 | 0.57 | 3.02 | 0.18
+G520100 | Gurke roh | 16 | 1.062 | 1.97 | 0.2
+G520802 | Gurke gesäuert (Gewürzgurke) abgetropft | 33 | 0.9 | 5.52 | 0
+G543100 | Gemüsepaprika rot, roh | 36 | 1.025 | 6.19 | 0.2
+G560400 | Tomate getrocknet | 276 | 12.193 | 41.66 | 1.412
+G561100 | Tomate roh | 22 | 0.95 | 3.25 | 0.11
+G568900 | Tomate geschält, Konserve | 24 | 1.2 | 3.25 | 0.3
+G570100 | Zuckermais roh | 67 | 3.28 | 9.4 | 1.23
+G581100 | Kürbis Pumpkin (C. pepo) roh | 36 | 1.1 | 5.81 | 0.13
+G582100 | Zucchini roh | 22 | 1.3 | 3 | 0.287
+G611100 | Kohlrübe/Steckrübe, roh | 22 | 1.25 | 2.3 | 0.16
+G613100 | Rote Rübe/Rote Bete, roh | 43 | 2.063 | 7.22 | 0.1
+G620100 | Karotte/Möhre, roh | 40 | 0.84 | 6.471 | 0.4
+G630100 | Meerrettich roh | 84 | 5.875 | 11.67 | 0.3
+G640100 | Pastinake roh | 59 | 2.6875 | 9.7 | 0.43
+G660100 | Knollensellerie roh | 30 | 1.55 | 2.77 | 0.33
+G691100 | Radieschen roh | 18 | 1.05 | 2.31 | 0.14
+G710100 | Bohne grün, roh | 28 | 2.238 | 3.4 | 0.24
+G750432 | Sojabohne reif, gekocht | 157 | 15.406 | 2.5 | 7.517
+G760100 | Erbse grün, roh | 88 | 5.9 | 12.303 | 0.48
+G770400 | Kichererbse reif | 317 | 18.583 | 39.6 | 5.915
+H011000 | Sojaproteinisolat | 384 | 88.3 | 0 | 3.39
+H030400 | Glasnudeln aus Mungbohnenstärke, roh | 350 | 0.237 | 85.9 | 0.056
+H110600 | Erdnuss geröstet | 620 | 29 | 9.9 | 49.7
+H120100 | Walnuss | 721 | 16.07 | 3 | 70.6
+H130100 | Haselnuss | 667 | 16.25 | 4.2 | 63.3
+H150400 | Kokos Fruchtfleisch, geraspelt, getrocknet | 676 | 7.38 | 7.8 | 65.2
+H154000 | Kokosmilch/Kokosnussmilch | 227 | 2.774 | 2.1 | 21.9
+H210100 | Mandel süß | 544 | 22.333 | 3.87 | 46.6
+H230100 | Edelkastanie/Marone | 210 | 2.925 | 41.2 | 1.9
+H250100 | Pistazie | 599 | 20.802 | 7.6 | 51.6
+H320100 | Pinienkern | 660 | 16.4 | 6.2 | 61.9
+H420100 | Sesam | 565 | 20.896 | 1.42 | 50.4
+H430100 | Sonnenblumenkern | 564 | 26.11 | 4.8 | 47.6
+H520800 | Oliven geschwärzt, in Salzlake, abgetropft | 140 | 0.84 | 0 | 14.84
+H650100 | Mungbohnensprossen/Mungbohnenkeimlinge, roh | 19 | 3.2 | 0.3 | 0.3
+H720902 | Kichererbse reif, Konserve, abgetropft | 136 | 7.5 | 15.5 | 2.7
+H725100 | Linse reif | 323 | 23.357 | 44.8 | 1.7
+H739400 | Gartenbohne reif | 344 | 22.6185 | 45.751 | 1.6
+H740902 | Gartenbohne reif, Konserve, abgetropft | 130 | 9.0383 | 17.72 | 0.597
+H742902 | Kidneybohne reif, Konserve, abgetropft | 128 | 8.5 | 15.1 | 1
+H861000 | Tofu | 115 | 15.51 | 0 | 5.63
+H960000 | Hummus/Kichererbsenmus | 324 | 5.9 | 8 | 28.5
+K110100 | Kartoffel geschält, roh | 83 | 1.94 | 17.9 | 0.1
+K270000 | Gnocchi roh | 152 | 3.88 | 31.9 | 0.61
+K420100 | Batate/Süßkartoffel, roh | 119 | 1.63 | 25.2 | 0.6
+K701100 | Champignon roh | 28 | 3.66 | 2.9 | 0.274
+M012200 | Feta mind. 45 % Fett i. Tr. | 284 | 15.68 | 0 | 24.09
+M032100 | Mozzarella mind. 45 % Fett i. Tr. | 259 | 17.12 | 0 | 20.99
+M111300 | Vollmilch frisch, 3,5 % Fett, pasteurisiert | 62 | 3.55 | 4.03 | 3.49
+M141300 | Joghurt mild, mind. 3,5 % Fett | 67 | 3.98 | 4.13 | 3.46
+M150000 | Buttermilch | 39 | 3.23 | 4.73 | 0.56
+M172500 | Sauerrahm/Saure Sahne, mind. 10 % Fett | 119 | 3.1 | 4.1 | 10
+M172700 | Sauerrahm/Schmand, mind. 20 % Fett | 206 | 2.8 | 3 | 20
+M173800 | Schlagsahne mind. 30 % Fett | 308 | 2.312 | 3.27 | 31.7
+M176800 | Sauerrahm/Creme fraiche, 30 % Fett | 265 | 2.4 | 2.55 | 27.03
+M182400 | Kondensmilch mind. 7,5 % Fett | 132 | 6.358 | 9.32 | 7.57
+M303700 | Chester (Cheddar) mind. 50 % Fett i. Tr. | 387 | 22.984 | 0.206 | 32.2
+M304600 | Emmentaler mind. 45 % Fett i. Tr. | 374 | 27.5 | 0 | 29.15
+M306400 | Parmesan mind. 30 % Fett i. Tr. | 391 | 35.6 | 0.056 | 27.43
+M402600 | Gouda 48 % Fett i. Tr. | 379 | 22.47 | 0 | 31.58
+M5B1600 | Gorgonzola mind. 48 % Fett i. Tr. | 329 | 18.65 | 0 | 28.06
+M602700 | Camembert mind. 50 % Fett i. Tr. | 313 | 20.082 | 0.101 | 25.7
+M6A9600 | Weichkäse aus Ziegenmilch, mind. 45 % Fett i. Tr. | 285 | 17.86 | 1.92 | 22.66
+M710100 | Skyr, Frischkäse < 10 % Fett i. Tr. | 64 | 10.35 | 3.19 | 0.84
+M710800 | Frischkäsezubereitung Natur, mind. 60 % Fett i. Tr. | 252 | 6.6 | 3.69 | 23.25
+M711300 | Körniger Frischkäse mind. 20 % Fett i. Tr. | 109 | 13.3 | 3.64 | 4.3
+M713100 | Speisequark Magerstufe, Magerquark < 10 % Fett i. Tr. | 66 | 11.85 | 3.68 | 0.18
+M713300 | Speisequark Halbfettstufe, 20 % Fett i. Tr. | 110 | 12.245 | 3.04 | 5.1
+M741600 | Ricotta, Molkeneiweißkäse, mind. 45 % Fett i. Tr. | 159 | 8.58 | 3.43 | 12.3
+M7A6800 | Mascarpone mind. 80 % Fett i. Tr. | 395 | 4.5 | 3.38 | 40.33
+M810600 | Schmelzkäsezubereitung 45 - 52 % Fett i. Tr. | 284 | 11.8 | 5.3 | 23.7
+P153000 | Altbier | 40 | 0.502 | 2.284 | 0
+P210000 | Weißwein trocken | 64 | 0.1 | 0.33 | 0
+P2A3000 | Rotwein trocken | 70 | 0.22 | 0.7 | 0
+P463000 | Sherry cream | 141 | 0.1 | 13.4 | 0
+P741000 | Rum 37,5/40 % vol | 214 | 0 | 0 | 0
+Q120000 | Olivenöl | 899 | 0 | 0 | 99.9
+Q180000 | Rapsöl/Rüböl | 900 | 0 | 0 | 100
+Q210000 | Erdnussöl | 899 | 0 | 0 | 99.9
+Q230000 | Sesamöl | 900 | 0 | 0 | 100
+Q250000 | Kürbiskernöl | 900 | 0 | 0 | 100
+Q310000 | Walnussöl | 899 | 0 | 0 | 99.9
+Q482000 | Ziehmargarine | 718 | 0 | 0 | 79.8
+Q550200 | Kokosfett gehärtet | 900 | 0 | 0 | 100
+Q611000 | Butter mild gesäuert | 747 | 1.188 | 0.571 | 82.2
+Q683000 | Butterschmalz | 897 | 0.25 | 0 | 99.5
+Q860000 | Schweinefett/Schweineschmalz | 900 | 0 | 0 | 100
+Q890000 | Rinderfett/Rindertalg | 897 | 0.425 | 0 | 99.5
+Q991000 | Mayonnaise (Fertigprodukt) | 750 | 1.49 | 2.3 | 81.2
+R121000 | Weinessig | 25 | 0 | 0 | 0
+R132000 | Senf mittelscharf | 111 | 5.51 | 2.94 | 6.96
+R141100 | Tomatenketchup | 98 | 1.4 | 21.16 | 0.1
+R143000 | Sojasauce/Sojasoße | 66 | 6.3 | 5.47 | 0.88
+R160000 | Tomatenmark | 81 | 3.4 | 13.2 | 0.2
+R211200 | Ingwer/Ingwerwurzel, roh | 48 | 1.92 | 6.8 | 0.75
+R381200 | Zitronat/Sukkade | 259 | 0 | 62.9 | 0
+R459000 | Backhefe frisch (Frischbackhefe) | 128 | 16.7 | 10 | 1.2
+R468000 | Gelatine/Speisegelatine | 341 | 85.1 | 0 | 0.1
+R481100 | Puddingpulver Vanille, ungezuckert | 344 | 0.426 | 84.911 | 0.079
+S111000 | Zucker weiß (Raffinadezucker/Weißzucker) | 400 | 0 | 100 | 0
+S111100 | Puderzucker | 400 | 0 | 100 | 0
+S120000 | Honig | 305 | 0.4 | 74.091 | 0
+S132000 | Konfitüre extra | 234 | 0.4 | 56.3 | 0.2
+S151100 | Ahornsirup | 240 | 0.04 | 59.9 | 0.06
+S421000 | Marzipan Rohmasse | 415 | 8 | 37.21 | 24.9
+S451000 | Nuss-Nougat Rohmasse | 522 | 7.623 | 53 | 30.4
+S539900 | Vollmilchschokolade | 555 | 6.34 | 52.01 | 35.13
+S560000 | Zartbitter-/Halbbitterschokolade | 534 | 6.62 | 49.6 | 32.26
+S713000 | Kakaopulver stark entölt | 311 | 25.503 | 12.3 | 11.2
+T020100 | Tintenfisch roh | 73 | 16.1 | 0 | 0.98
+T102100 | Hering roh | 150 | 17.2 | 0 | 9.005
+T104100 | Sardelle roh | 204 | 20.1 | 0 | 13.7
+T121902 | Thunfisch im eigenen Saft, Konserve, abgetropft | 95 | 22.87 | 0 | 0.41
+T207100 | Köhler/Seelachs, roh | 99 | 19.32 | 0 | 2.39
+T410100 | Lachs roh | 180 | 19.9 | 0 | 11.2
+T410600 | Lachs geräuchert (Räucherlachs) | 170 | 21.25 | 0.16 | 9.2
+T422112 | Forelle/Regenbogenforellen-Filet mit Haut, roh | 136 | 18.96 | 0 | 6.47
+T753100 | Garnele/Granat/Krabbe, roh | 87 | 18.6 | 0 | 1.44
+T792100 | Miesmuschel roh | 60 | 10.51 | 0 | 1.955
+T861100 | Kaviar echt (Stör) | 244 | 26.1 | 0 | 15.5
+U010100 | Rind Hackfleisch, roh | 224 | 19.102 | 0 | 16.39
+U050100 | Rind/Schwein, Hackfleisch gemischt, roh | 236 | 18.8 | 0 | 17.83
+U216100 | Rind Filetsteak roh | 121 | 21.2 | 0 | 4
+U261100 | Rind Bug/Schulter, roh | 128 | 20.2 | 0 | 5.3
+U461100 | Kalb Bug/Schulter, roh | 94 | 21.2 | 0 | 1.01
+U543100 | Schwein Schnitzel (Nuss) roh | 109 | 21.77 | 0 | 2.43
+U57B100 | Schwein Ladenbauch, roh | 324 | 17.74 | 0 | 28.06
+U632100 | Schwein Kamm, roh | 175 | 19.21 | 0 | 10.9
+U681700 | Schwein Rohschinken, mager, Rohpökelware, geräuchert | 138 | 28.45 | 0.12 | 2.02
+U883100 | Schaf Keule, fett, roh | 234 | 18 | 0 | 18
+V132100 | Kaninchen Fleisch, roh | 133 | 20.8 | 0 | 5.5
+V221100 | Reh Keule, roh | 97 | 21.4 | 0 | 1.25
+V414100 | Hähnchen ganz, entbeint, mit Haut, roh | 186 | 18.37 | 0 | 12.53
+V464100 | Ente Fleisch, mit Haut, roh | 227 | 18.1 | 0 | 17.2
+V486100 | Pute Brust, ohne Haut, roh | 105 | 24.1 | 0 | 0.99
+V4A5100 | Hähnchen Oberschenkel, mit Haut, roh | 212 | 17.17 | 0 | 15.96
+V4A6100 | Hähnchen Brust, ohne Haut, roh | 109 | 21.81 | 0 | 2.42
+V532100 | Kalb Leber, roh | 86 | 14.9 | 4.1 | 1.15
+V533100 | Schwein Leber, roh | 131 | 20.96 | 1 | 4.77
+W140000 | Salami | 374 | 23.54 | 0 | 30.9
+W211200 | Wiener Würstchen | 289 | 12.9 | 0 | 26.15
+W222100 | Bratwurst mittelgrob | 292 | 15.2 | 0.08 | 25.6
+W234000 | Fleischwurst | 306 | 12.11 | 0.25 | 28.3
+W343400 | Hausmacher Blutwurst | 341 | 13.995 | 0.36 | 31.47
+W424000 | Schwein Kochschinken, Kochpökelware | 130 | 22.5 | 0.74 | 3.7
+X320243 | Bechamelsauce | 88 | 2.5 | 5.42 | 6.2
+X372012 | Pesto verde | 542 | 6.7 | 0.7 | 56.5
+X411243 | Hühnerbrühe | 5 | 0.5 | 0 | 0.3
+X412053 | Rinderkraftbrühe | 3 | 0.4 | 0 | 0.2
+X416243 | Gemüsebrühe | 4 | 0.32 | 0.54 | 0.1
+X4A1000 | Fischbrühe | 8 | 1 | 0 | 0.4
+X530353 | Sauerkraut gedünstet | 29 | 0.76 | 1.68 | 1.05
+X634012 | Kartoffelpüree mit Milch 3,5 % Fett | 88 | 2.35 | 12.43 | 2.98
+X654042 | Pommes frites | 239 | 3.368 | 31.077 | 10.656
+X711512 | Eier-Frischteigwaren Spätzle, selbstgemacht, roh | 220 | 9.3 | 35.54 | 3.93
+X9A6060 | Pfannkuchenteig/Eierkuchenteig, ungesüßt, mit Milch 3,5 % Fett, roh | 164 | 7.5 | 22.03 | 4.72
+Y843143 | Apfelmus | 59 | 0.338 | 12.5 | 0.399
+Y8A8030 | Mürbeteig gesüßt, roh | 432 | 6.89 | 49.6 | 22.28
+Y996140 | Vanillecremeeis | 176 | 4.3 | 18.5 | 9.42

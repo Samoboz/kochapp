@@ -1,0 +1,249 @@
+- | 0 | 5 |  | Salz, Meersalz, Pfeffer, Muskat, Muskatnuss, Macis, Chili, Chilischote, Peperoni, Gewürzthymian, Thymian, Zitronenthymian, Zimt, Lorbeer, Lorbeerblatt, Indonesisches Lorbeerblatt, Vanille, Vanilleschote, Vanillemark, Vanillemark gewinnen, Rosmarin, Gewürznelke, Nelke, Majoran, Kreuzkümmel, Kümmel, Oregano, Piment, Wacholder, Salbei, Safran, Estragon, Kardamom, Kerbel, Anis, Sternanis, Liebstöckel, Kräuter der Provence, Kräuter und Gewürze, Küchenkräuter, Sommer-Bohnenkraut, Bohnenkraut, Zitronengras, Laos, Galgant, Kleiner Galgant, Fenchelsamen, Paprikapulver, Rosenpaprika, Garam Masala, Szechuanpfeffer, Bockshornklee, Lebkuchengewürz, Spekulatiusgewürz, Niederländisches Spekulatiusgewürz, Gewürzsalz, Senfkörner, Bouquet garni, Ras el-Hanout, Schwarzkümmel, Lavendel, Sumach, Rosa Pfefferkorn, Asant, Brotgewürz, Fünfgewürz, Curryblätter, Chilipulver, Bibernelle, Weinraute, Koriandersamen, Kräuter, Natron, Backpulver, Hirschhornsalz, Pottasche, Sahnesteif, Lebensmittelfarbe, Bittermandelaroma, Butter-Vanille-Aroma, Rosenwasser, Orangenblüte, Orangenblütenwasser, Kaffirlimette, Zitronenabrieb, Limettenabrieb, Orangenabrieb, Abrieb von Zitrusfrüchten, Pökelsalz, Kerbelkraut, Gewürzmischung, Süßstoff, Zitronensäure, Agar-Agar, Johannisbrotkernmehl, Epazote, Annatto, Beifuß, Ysop, Kubebenpfeffer, Langer Pfeffer, Pfefferkörner, Cayennepfeffer, Pfefferminze, Salzlake, Eiswürfel, Wasser, Mineralwasser, Tee, Kaffee, Espresso, Spargelsud, Kochwasser, Nudelwasser, Kurkuma, Gewürz, Gewürze
+- | 0 | 6 | g? | Currypulver, Curry, Currypaste, Gewürzpasten
+S111000 | 0 packung=8 glas=250 | 12 |  | Zucker, Kristallzucker, Vanillezucker, Rohrzucker, Hagelzucker, Gelierzucker, Kandis, Zimt und Zucker, Palmzucker, Vanillinzucker, brauner Zucker
+S111100 | 0 | 8 |  | Puderzucker, Staubzucker
+S120000 | 0 | 20 | h | Honig
+S151100 | 0 | 18 |  | Ahornsirup, Agavendicksaft, Läuterzucker, Zuckerrübensirup, Sirup, Apfelkraut, Grenadine, Melasse, Zuckersirup, Karamell
+Q611000 | 0 | 12 | l | Butter, Kräuterbutter, Fett, Knoblauchbutter
+Q683000 | 0 | 12 | l | Butterschmalz, Ghee
+Q860000 | 0 | 12 | ms | Schmalz, Schweineschmalz, Gänseschmalz
+Q890000 | 0 | 12 | m | Rindernierenfett, Talg, Knochenmark
+Q482000 | 0 | 12 | l? | Margarine
+Q120000 | 0 | 10 |  | Olivenöl
+Q180000 | 0 | 10 |  | Rapsöl, Pflanzliche Öle, Pflanzenöl, Öl, Sonnenblumenöl, Maiskeimöl, Frittieröl, Traubenkernöl, Distelöl, Bratöl, Speiseöl
+Q210000 | 0 | 10 |  | Erdnussöl
+Q230000 | 0 | 10 |  | Sesamöl
+Q310000 | 0 | 10 | n | Walnussöl, Haselnussöl, Mandelöl
+Q250000 | 0 | 10 |  | Kürbiskernöl
+Q550200 | 0 | 12 |  | Kokosfett, Kokosöl
+E111100 | 55 | 0 | e | Ei, Eier, Hühnerei, Bio-Eier, Eiern, Gekochte Eier
+E112100 | 18 | 0 | e | Eigelb, Eidotter, Dotter
+E113100 | 33 | 0 | e | Eiweiß, Eiklar, Eischnee
+E106100 | 11 | 0 | e | Wachtelei, Wachteleier
+M111300 | 0 | 15 | l | Milch, Vollmilch
+M150000 | 0 | 15 | l | Buttermilch, Kefir, Molke, Ayran
+M173800 | 0 | 15 | l | Sahne, Schlagsahne, Schlagobers, Obers, Rahm, Kaffeesahne, Sahnehaube
+M182400 | 0 | 15 | l | Kondensmilch
+M176800 | 0 | 15 | l | Crème fraîche, Crème double, Crème légère, Creme fraiche, Crème fraiche
+M172700 | 0 | 15 | l | Schmand
+M172500 | 0 | 15 | l | Sauerrahm, saure Sahne
+M141300 | 0 | 15 | l | Joghurt, Naturjoghurt, griechischer Joghurt, Sahnejoghurt
+M710100 | 0 | 20 | l | Skyr
+M713300 | 0 | 25 | l | Quark, Topfen, Speisequark, Schichtkäse, Sahnequark
+M713100 | 0 | 25 | l | Magerquark
+M711300 | 0 | 20 | l | Hüttenkäse, körniger Frischkäse
+M710800 | 0 | 20 | l | Frischkäsesorten, Frischkäse, Kräuterfrischkäse
+M7A6800 | 0 | 20 | l | Mascarpone
+M741600 | 0 | 20 | l | Ricotta
+M032100 | 125 scheibe=20 kugel=125 | 0 | l | Mozzarella, Büffelmozzarella, Burrata
+M012200 | 0 | 15 | l | Feta, Schafskäse, Schafskäsesorten, Hirtenkäse, Halloumi, Salzlakenkäse
+M6A9600 | 0 scheibe=20 | 15 | l | Ziegenkäse, Ziegenfrischkäse, Picandou, Ziegenkäsesorten
+M306400 | 0 | 6 | l | Parmesan, Pecorino, Hartkäsesorten, Hartkäse, Grana Padano, Manchego-Käse, Manchego
+M304600 | 0 scheibe=25 | 8 | l | Emmentaler, Käse, Bergkäse, Appenzeller, Le Gruyère, Gruyère, Reibekäse, Europäischer Käse, Schweizer Käse, Raclettekäse, Fontina, Comté, Greyerzer, Schnittkäse, Schnittkäsesorten, geriebener Käse, Österreichischer Käse
+M402600 | 0 scheibe=25 | 8 | l | Gouda, Edamer, Butterkäse, Tilsiter, Provolone, Taleggio, Limburger, Münsterkäse
+M303700 | 0 scheibe=25 | 8 | l | Cheddar, Cheshire
+M5B1600 | 0 | 15 | l | Gorgonzola, Blauschimmelkäse, Blauschimmelkäsesorten, Roquefort, Stilton
+M602700 | 125 scheibe=15 | 0 | l | Camembert, Brie, Weichkäse, Weichkäsesorten
+M810600 | 0 scheibe=20 | 20 | l | Schmelzkäse
+C214100 | 0 | 10 | g | Weizenmehl, Mehl, Vollkornmehl, Mehlschwitze, Weizen, Instantmehl, Pizzamehl, Dinkelmehl, Dinkel, Grünkern, Mehlbutter, Spätzlemehl, Sauerteig, Hartweizenmehl
+C223100 | 0 | 10 | g | Roggenmehl, Roggen
+C424000 | 0 | 10 |  | Buchweizenmehl, Buchweizen
+C443000 | 0 | 10 |  | Maismehl
+C346000 | 0 | 12 |  | Maisgrieß, Polenta, Polentagrieß
+C453000 | 0 | 10 |  | Reismehl
+C219300 | 0 | 12 | g | Grieß, Weizengrieß, Hartweizengrieß, Couscous
+C119100 | 0 | 12 | g | Bulgur
+C446000 | 0 | 10 |  | Stärkemehl, Kartoffelstärke, Speisestärke, Maisstärke, Tapioka, Stärke, Mondamin
+R481100 | 37 | 10 |  | Puddingpulver, Tortenguss, Vanillepuddingpulver
+B821000 | 0 | 10 | g | Paniermehl, Paniermehl herstellen, Semmelbrösel, Brösel, Semmelmehl, Zwiebackbrösel
+R459000 | 42 packung=7 | 8 |  | Hefe, Trockenhefe, Backhefe, Germ, Bierhefe
+C133000 | 0 | 10 | g | Haferflocken, Hafermehl, Haferkleie
+C332000 | 0 | 12 |  | Hirse
+C118000 | 0 | 12 |  | Quinoa, Amaranth
+C148000 | 0 | 12 | g | Graupe, Graupen, Gerste, Rollgerste
+C515000 | 0 | 4 | g? | Cornflake, Cornflakes
+C352000 | 0 | 13 |  | Reissorten, Reis, Risottoreis, Rundkornreis, Basmatireis, Langkornreis, Milchreis, Jasminreis, Wildreis, Klebreis, Sushireis, Naturreis, Duftreis
+E401000 | 10 | 0 | g | Nudel, Nudeln, Spaghetti, Penne, Lasagne, Lasagneblätter, Fusilli, Farfalle, Linguine, Maccheroni, Makkaroni, Cannelloni, Rigatoni, Orecchiette, Spirelli, Nudelsorten, Conchiglie, Asiatische Nudelsorten, Vollkornnudeln
+E432000 | 0 | 0 | ge | Tagliatelle, Bandnudeln, Bandnudelsorten, Fettuccine, Pappardelle, Mie-Nudel, Eiernudeln, Suppennudeln, Fadennudeln, Nudelteig
+H030400 | 0 | 0 |  | Glasnudel, Glasnudeln, Reisnudeln, Reisnudel, Reispapier
+X711512 | 0 | 0 | gel | Spätzle, Schupfnudeln
+K270000 | 0 | 0 | ge? | Gnocchi
+E609200 | 5 | 0 | gem? | Tortellini, Ravioli, Tortelloni, Maultaschen
+B511000 | 50 | 0 | gl? | Brötchen, Hamburger Buns, Semmel, Burgerbrötchen, Laugengebäck, Brioche
+B311000 | 400 scheibe=30 | 0 | gl? | Weißbrot, Baguette, Toastbrot, Ciabatta, Brot, Fladenbrot, Geröstete Brotwürfel, Croutons, Knödelbrot, Toast, Pita, Brotwürfel, Landbrot, Stangenweißbrot
+B271000 | 500 scheibe=45 | 0 | g | Vollkornbrot, Roggenbrot, Pumpernickel, Mischbrot, Schwarzbrot, Bauernbrot
+B783012 | 60 | 0 | g | Tortilla, Tortillas, Weizentortilla, Weizentortillas, Wrap, Wraps
+B783012 | 25 | 0 | g? | Maistortilla, Maistortillas, Taco-Schalen, Tacoschalen
+C446000 | 0 | 10 | g? | Saucenbinder, Soßenbinder
+D038000 | 10 | 0 | gl? | Zwieback, Knäckebrot
+D072000 | 60 packung=275 | 0 | gl? | Blätterteig, Filoteig, Strudelteig, Yufkateig, Frühlingsrollenteig, Wan-Tan-Teig, Brickteig
+Y8A8030 | 0 | 0 | gl | Mürbeteig, Mürbeteig ohne Zucker, Quicheteig, Streusel
+D079000 | 0 | 0 | g | Pizzateig, Hefeteig, Brotteig
+D710200 | 8 | 0 | gel | Löffelbiskuit, Biskuitboden, Tortenboden, Biskuitteig, Biskuit, Amaretti
+D630400 | 5 | 0 | gl | Butterkeks, Keks, Kekse, Spekulatius, Lebkuchen, Makronen, Vollkornkekse
+D651700 | 1 | 0 | g | Oblate, Oblaten
+K110100 | 90 | 0 |  | Kartoffel, Kartoffeln, Pellkartoffeln, Vorwiegend festkochend, Festkochend, Mehligkochend, Erdapfel, Erdäpfel, Salzkartoffeln, Drillinge
+K420100 | 250 | 0 |  | Süßkartoffel, Süßkartoffeln
+X634012 | 0 | 0 | l | Kartoffelpüree, Kartoffelteig, Kartoffelknödelteig
+X654042 | 0 | 0 |  | Pommes frites, Kroketten
+G480100 | 80 | 10 |  | Zwiebel, Zwiebeln, Gemüsezwiebel, Perlzwiebel, Silberzwiebeln, Zwiebelringe, rote Zwiebel
+G485100 | 30 | 10 |  | Schalotte, Schalotten
+G490100 | 4 knolle=50 | 8 |  | Knoblauch, Knoblauchzehe, Knoblauchzehen, Bärlauch, Knoblauchpulver
+G482100 | 15 bund=120 | 6 |  | Lauchzwiebel, Frühlingszwiebel, Frühlingszwiebeln
+G470100 | 200 | 0 |  | Lauch, Porree
+G620100 | 80 bund=400 | 10 |  | Karotte, Möhre, Karotten, Möhren, Gelbe Rübe, Karottensaft
+G660100 | 600 stange=60 scheibe=60 | 10 |  | Sellerie, Sellerieknolle, Knollensellerie, Staudensellerie, Stangensellerie, Selleriestange
+G640100 | 60 | 0 |  | Wurzelpetersilie, Petersilienwurzel, Pastinake, Wurzelgemüse, Schwarzwurzel, Topinambur
+G093100 | 300 bund=300 | 0 |  | Suppengrün, Gemüse, Suppengemüse, Röstgemüse, Gemüsemischung
+G561100 | 80 | 15 |  | Tomate, Tomaten, Kirschtomate, Kirschtomaten, Fleischtomate, Cocktailtomate, Cherrytomate, Tomatenwürfel, Tomatensorten
+G568900 | 400 dose=400 | 15 |  | Dosentomaten, gehackte Tomaten, geschälte Tomaten, Pelati, passierte Tomaten, Tomatensaft, Tomatensauce, Tomatensugo, Polpa, stückige Tomaten
+R160000 | 0 tube=200 dose=70 | 18 |  | Tomatenmark, Paprikamark, Ajvar
+G560400 | 5 | 10 |  | getrocknete Tomaten, getrocknete Tomate
+G543100 | 150 | 10 |  | Paprika, Paprikaschote, Paprikaschoten, Spitzpaprika, Paprikas
+G582100 | 200 | 0 |  | Zucchini, Zucchiniblüte, Zucchiniblüten
+G510100 | 250 | 0 |  | Aubergine, Auberginen, Melanzani
+G520100 | 400 | 0 |  | Gurke, Salatgurke, Landgurke
+G520802 | 30 | 10 |  | Gewürzgurke, Gewürzgurken, Cornichon, Cornichons, Essiggurke, Senfgurke, Salzgurke
+K701100 | 15 | 10 |  | Champignon, Champignons, Pfifferling, Steinpilz, Pilzsorten, Pilze, Austernpilz, Shiitake, Morchel, Trüffel, Pilz, Kräuterseitling, Mu-Err, Egerling, Egerlinge
+G211100 | 0 | 5 |  | Spinat, Mangold, Babyspinat, Blattspinat, Löwenzahn, Brennnessel, Sauerampfer, Portulak, Rahmspinat
+G105100 | 250 kopf=250 blatt=10 | 5 |  | Kopfsalat, Salat, Feldsalat, Eisbergsalat, Rauke, Rucola, Endivie, Chicorée, Radicchio, Römersalat, Blattsalat, Romanasalat, Friséesalat, Salatsorten, Gartenkresse, Kresse, Brunnenkresse, Lollo rosso, Batavia, Chicoree, Vogerlsalat
+G342100 | 1200 kopf=1200 blatt=40 | 0 |  | Weißkohl, Spitzkohl, Wirsing, Kraut, Kohl, Kohlsorten, Weißkraut
+G341100 | 1000 kopf=1000 | 0 |  | Rotkohl, Rotkraut, Blaukraut
+G321100 | 700 kopf=700 | 0 |  | Chinakohl, Pak Choi
+G322100 | 0 | 0 |  | Grünkohl
+G332100 | 15 | 0 |  | Rosenkohl
+G311100 | 900 kopf=900 | 0 |  | Blumenkohl, Karfiol, Romanesco
+G312100 | 400 kopf=400 | 0 |  | Brokkoli, Broccoli
+G331100 | 250 | 0 |  | Kohlrabi
+X530353 | 0 dose=770 | 20 |  | Sauerkraut
+G450100 | 40 stange=40 bund=500 | 0 |  | Spargel, grüner Spargel, weißer Spargel
+G430100 | 250 | 0 |  | Fenchel, Fenchelknolle
+G613100 | 150 | 0 |  | Rote Bete, Rübensorten, Rote Rübe, Randen, Rote Beete
+G611100 | 300 | 0 |  | Steckrübe, Mairübe, Kohlrübe, Teltower Rübchen
+G691100 | 10 bund=150 | 0 |  | Radieschen, Rettich, Daikon
+G630100 | 0 | 12 |  | Meerrettich, Kren, Wasabi, Sahnemeerrettich
+G581100 | 1000 | 0 |  | Kürbis, Hokkaido-Kürbis, Butternut-Kürbis, Muskatkürbis, Hokkaido, Kürbissorten
+G410100 | 120 | 0 |  | Artischocke, Artischocken, Artischockenherz, Artischockenherzen, Artischockenboden
+R211200 | 20 | 8 |  | Ingwer
+G570100 | 200 dose=285 | 15 |  | Mais, Zuckermais, Maiskolben, Maiskörner, Babymais
+G760100 | 0 dose=280 | 15 |  | Erbse, Erbsen, Kaiserschote, Zuckerschote, Zuckerschoten, Kaiserschoten
+G710100 | 5 | 0 |  | Bohne, Gartenbohne, grüne Bohnen, Stangenbohne, Fisolen, Buschbohnen, Keniabohnen, Prinzessbohnen
+H739400 | 0 dose=250 | 15 |  | weiße Bohnen, Limabohne, Ackerbohne, Trockenbohnen, Bohnenkerne, Dicke Bohnen, schwarze Bohnen, Bohnensorten, Puffbohne, Borlotti-Bohnen, Cannellini-Bohnen
+H740902 | 0 dose=250 | 15 |  | Dosenbohnen, weiße Bohnen aus der Dose, Baked Beans
+H742902 | 0 dose=250 | 15 |  | Kidneybohne, Kidneybohnen, rote Bohnen
+G770400 | 0 | 15 |  | Kichererbse, Kichererbsen, Kichererbsenmehl
+H720902 | 0 dose=250 | 15 |  | Kichererbsen aus der Dose, Dosenkichererbsen
+H725100 | 0 dose=250 | 15 |  | Linse, Linsen, rote Linsen, Linsensorten, Belugalinsen
+G750432 | 0 | 15 |  | Edamame, Sojabohne, Sojabohnen, Tempeh
+H650100 | 0 | 5 |  | Sojasprosse, Mungbohnensprosse, Senfsprosse, Sprossen, Bambussprosse, Bambussprossen, Wasserkastanie, Sprossenarten
+H861000 | 0 | 0 |  | Tofu, Seidentofu, Räuchertofu
+H960000 | 0 | 20 |  | Hummus
+H154000 | 0 dose=400 | 15 |  | Kokosmilch, Kokoscrème, Kokoscreme
+H150400 | 0 | 6 |  | Kokosraspeln, Kokosraspel, Kokosflocken, Kokosnuss
+F502100 | 150 | 0 |  | Avocado, Avocados
+H520800 | 4 glas=150 | 15 |  | Olive, Oliven, Kalamata-Oliven, Olivenpaste
+G012902 | 1 glas=60 | 10 |  | Kaper, Kapern, Kapernapfel, Kapernbeeren
+G250100 | 0 bund=30 stiel=1 | 4 |  | Petersilie, Schnittlauch, Dill, Koriander, Basilikum, Minzen, Minze, Zitronenmelisse, Thai-Basilikum, Kräutermischung, Gartenkräuter
+H130100 | 1 | 8 | n | Haselnuss, Nuss, Nüsse, Haselnüsse, Macadamianuss, Pekannuss, Paranuss
+H120100 | 4 | 8 | n | Walnuss, Walnüsse, Walnusskerne
+H210100 | 1 | 8 | n | Mandel, Mandeln, Mandelblättchen, Mandelstifte, Mandelmehl, Mandelsplitter
+H250100 | 1 | 8 | n | Pistazie, Pistazien
+H320100 | 0 | 8 | n | Pinienkern, Pinienkerne
+F960800 | 1 | 8 | n | Cashewkern, Cashewkerne, Kemirinuss, Cashewnuss
+H110600 | 1 | 10 | n | Erdnuss, Erdnüsse, Erdnussbutter, Erdnussmus
+H420100 | 0 | 9 |  | Sesam, Tahin, Sesampaste, Sesamsamen, Tahini
+H430100 | 0 | 9 |  | Sonnenblumenkern, Sonnenblumenkerne, Kürbiskern, Kürbiskerne, Mohn, Leinsamen, Chiasamen, Flohsamenschalen
+S421000 | 0 | 15 | n | Marzipan, Marzipan aus eigener Herstellung, Marzipanrohmasse
+H230100 | 10 | 0 |  | Marone, Maronen, Esskastanien, Kastanien
+S451000 | 0 | 15 | nl | Nougat, Haselnussbrotaufstrich, Nuss-Nougat-Creme, Nutella
+S560000 | 100 tafel=100 rippe=17 | 10 | l?n? | Schokolade, Kuvertüre, Schokoladenglasur, Blockschokolade, Zartbitterschokolade, Bitterschokolade, Schokoraspel, Schokoladenraspel
+S539900 | 100 tafel=100 | 10 | ln? | Vollmilchschokolade, Milchschokolade, weiße Schokolade
+S713000 | 0 | 6 |  | Kakao, Kakaopulver, Instant-Kakao, Backkakao
+Y996140 | 50 kugel=50 | 0 | le | Vanilleeis, Eis
+F110100 | 150 | 0 |  | Apfel, Äpfel, Boskoop, Apfelsorten, Kochapfel
+F130100 | 150 | 0 |  | Birne, Birnen, Kochbirne, Quitte, Birnensorte
+F503100 | 120 | 0 |  | Banane, Bananen, Kochbanane
+F603100 | 180 | 0 |  | Orange, Orangen, Mandarine, Mandarinen, Grapefruit, Kumquat, Blutorange, Clementine
+F601100 | 60 | 15 |  | Zitrone, Zitronen, Zitronensaft, Limette, Limetten, Lime Juice, Limettensaft
+F603600 | 0 | 15 |  | Orangensaft, Ananassaft, Fruchtsaft, Traubensaft, Multivitaminsaft, Kirschsaft
+F110600 | 0 | 15 |  | Apfelsaft, Most
+F301100 | 15 | 0 |  | Erdbeere, Erdbeeren
+F302100 | 0 | 15 |  | Himbeere, Himbeeren, Beere, Beeren, Brombeere, Beerenmischung, Brombeeren
+F304100 | 0 | 15 |  | Heidelbeere, Heidelbeeren, Blaubeeren, Holunderbeere, Stachelbeere, Johannisbeere, Johannisbeeren, Preiselbeere, Preiselbeeren
+F211100 | 8 glas=350 | 0 |  | Süßkirsche, Kirsche, Kirschen, Sauerkirsche, Sauerkirschen, Cocktailkirsche
+F220100 | 30 | 0 |  | Pflaume, Pflaumen, Zwetschge, Zwetschgen
+F203100 | 120 | 0 |  | Pfirsich, Pfirsiche, Nektarine, Aprikose, Aprikosen, Marille, Marillen, Papaya
+F501100 | 1000 scheibe=80 dose=340 | 0 |  | Ananas
+F516100 | 300 | 0 |  | Mango, Mangos
+F535100 | 1000 | 0 |  | Honigmelone, Wassermelone, Melone
+F310100 | 5 | 0 |  | Weintraube, Weintrauben, Trauben, Kiwi
+F506100 | 250 | 15 |  | Granatapfel, Granatapfelkerne, Feige, Feigen
+F081100 | 0 stange=80 | 0 |  | Rhabarber
+F840100 | 0 | 10 |  | Rosine, Rosinen, Sultanine, Sultaninen, Korinthe, Korinthen, Cranberry, Cranberries, Trockenobst, Backpflaume, Trockenpflaumen, Dörrpflaume, Berberitze
+F504400 | 8 | 0 |  | Dattel, Datteln, getrocknete Feigen, getrocknete Aprikosen
+R381200 | 0 | 10 |  | Orangeat, Zitronat, Sukkade, kandierte Früchte
+S132000 | 0 | 18 |  | Aprikosenmarmelade, Marmelade, Konfitüre, Preiselbeermarmelade, Orangenmarmelade, Preiselbeerkompott, Johannisbeergelee, rotes Johannisbeergelee, Gelee, Pflaumenmus, Himbeermarmelade, Aprikosenkonfitüre, Powidl
+Y843143 | 0 | 20 |  | Apfelmus, Apfelkompott
+U050100 | 0 | 0 | ms | Hackfleisch, Mett, Schweinehackfleisch, Wurstbrät, Brät, Faschiertes, Kalbsbrät, Hack
+U010100 | 0 | 0 | m | Rinderhackfleisch, Lammhackfleisch, Tatar, Rinderhack, Beefsteakhack
+U261100 | 200 | 0 | m | Rindfleisch, Rindergulasch, Rinderschulter, Suppenfleisch, Rinderbrust, Rinderbraten, Tafelspitz, Beinscheibe, Rindfleischteile, Hochrippe, Ochsenschwanz, Rinderbacke, Oberschale, Rinderkeule
+U216100 | 180 | 0 | m | Rinderfilet, Rumpsteak, Roastbeef, Rinderroulade, Rinderrouladen, Entrecôte, Steak, Rindersteak, Rindersteaks, Rinderhüfte, Filetsteak, Bündnerfleisch, Bresaola
+U461100 | 150 | 0 | m | Kalbfleisch, Kalbsfilet, Kalbsschnitzel, Kalbsschulter, Kalbskeule, Kalbshaxe, Kalbsrücken, Kalbfleischteile, Kalbsbrust, Kalbskotelett
+U632100 | 180 | 0 | ms | Schweinefleisch, Schweineschulter, Schweinenacken, Schweinebraten, Schweinegulasch, Schweinekotelett, Kasseler, Schweinefleischteile, Fleisch, Haxe, Eisbein, Schweinshaxe, Spanferkel, Schälrippe, Spareribs, Kotelett, Grillfleisch, Schweinerippe
+U543100 | 150 | 0 | ms | Schweinefilet, Schweineschnitzel, Schnitzel, Schweinelende, Schweinerücken, Minutensteak
+U57B100 | 0 scheibe=100 | 0 | ms | Schweinebauch, Wammerl
+U57B100 | 0 scheibe=12 | 10 | ms | Speck, Bauchspeck, Frühstücksspeck, Pancetta, Bacon, Schinkenspeck, Dörrfleisch, Lardo, Räucherspeck, Speckwürfel, Schwarte, Speckschwarte, Rückenspeck
+W424000 | 0 scheibe=25 | 10 | ms | Kochschinken, Schinken, Beinschinken, gekochter Schinken, Schinkenwürfel
+U681700 | 0 scheibe=12 | 10 | ms | Parmaschinken, Serrano-Schinken, Räucherschinken, Rohschinken, Prosciutto, Schwarzwälder Schinken, San Daniele-Schinken, roher Schinken, Katenschinken
+W140000 | 0 scheibe=8 | 0 | ms | Salami, Chorizo, Cabanossi, Mettwurst, Kabanossi, Rohwurstsorten, Sucuk, Debreziner, Landjäger, Kochwurst, Pinkel
+W234000 | 0 scheibe=15 | 0 | msg?l? | Fleischwurst, Wurst, Brühwurstsorten, Bockwurst, Lyoner, Mortadella, Fleischkäse, Krakauer
+W211200 | 60 | 0 | msg?l? | Wiener Würstchen, Frankfurter Würstchen, Würstchen, Wienerle
+W222100 | 110 | 0 | msg?l? | Bratwurst, Weißwurst, Grillwurst, Rostbratwurst, Merguez, Bratwürste
+W343400 | 0 scheibe=20 | 0 | msg?l? | Blutwurst, Leberwurst, Kochwurstsorten, Streichwurstsorten, Leberpastete, Gänseleberpastete
+V533100 | 150 | 0 | ms | Leber, Schweineleber, Schweineniere
+V532100 | 150 | 0 | m | Kalbsleber, Geflügelleber, Hühnerleber, Rinderleber, Rinderzunge, Herz, Niere, Kalbsniere, Kalbsbries, Innereien
+U883100 | 200 | 0 | m | Lammfleisch, Lammkeule, Lammschulter, Lammrücken, Lammfilet, Lammkotelett, Lammfleischteile, Lammhaxe, Hammelfleisch, Lamm, Lammlachs, Lammkarree
+V221100 | 200 | 0 | m | Rehfleisch, Wildschwein, Hirschfleisch, Wildfleischteile, Hase, Rehrücken, Hirschkeule, Wildfleisch, Hirsch, Reh, Wild, Rehkeule
+V132100 | 250 | 0 | m | Kaninchen, Kaninchenkeule, Kaninchenrücken
+V4A6100 | 150 | 0 | m | Hühnerbrust, Hähnchenbrust, Hähnchenbrustfilet, Hühnerfilet, Hühnerfleisch, Hähnchenfleisch, Hähnchenfilet, Hähnchenbrustfilets
+V4A5100 | 180 | 0 | m | Hühnerschenkel, Hähnchenschenkel, Hähnchenkeule, Hühnerflügel, Hühnerkeule, Geflügelfleischteile, Hähnchenflügel, Geflügel
+V414100 | 900 | 0 | m | Huhn, Hähnchen, Suppenhuhn, Poularde, Brathähnchen, Masthähnchen, Perlhuhn, Stubenküken, Hühnerklein
+V486100 | 150 | 0 | m | Putenbrust, Pute, Putenfilet, Putenschnitzel, Truthahn, Putenfleisch, Putenoberkeule, Putenbrustaufschnitt, Putenkeule
+V464100 | 300 | 0 | m | Entenbrust, Entenfleisch
+V464100 | 1500 | 0 | m | Ente, Gans, Entenkeule, Gänsekeule, Gänsebrust, Entenleber, Gänseleber, Wachtel, Taube, Fasan, Wachteln
+T410100 | 150 | 0 | f | Lachs, Lachsfilet, Saibling, Lachsforelle, Lachsfilets
+T410600 | 0 scheibe=25 | 0 | f | Räucherlachs, Graved Lachs
+T422112 | 250 | 0 | f | Forelle, Forellenfilet, Karpfen, geräucherte Forelle, Forellen
+T207100 | 180 | 0 | f | Kabeljau, Fisch, Fischfilet, Köhler, Seelachs, Dorade, Zander, Seeteufel, Scholle, Rotbarsch, Schellfisch, Stockfisch, Seezunge, Steinbutt, Heilbutt, Barsch, Wolfsbarsch, Viktoriabarsch, Hecht, Wels, Fischarten, Zanderfilet, Seehecht, Tilapia, Red Snapper, Goldbrasse, Merlan, Waller
+T121902 | 0 dose=140 | 15 | f | Thunfisch, Thunfischfilet, Thunfisch aus der Dose
+T102100 | 80 | 0 | f | Hering, Matjes, Sardine, Makrele, Sprotte, Heringsfilet, Bückling, Rollmops, Aal, Räucheraal, geräucherte Makrele, Matjesfilet, Räucherfisch
+T104100 | 3 dose=30 glas=50 | 10 | f | Anchovis, Sardelle, Sardellen, Sardellenfilet, Sardellenfilets, Sardellenpaste
+T753100 | 12 | 0 | f | Garnele, Garnelen, Scampi, Nordseekrabbe, Krabbe, Flusskrebs, Hummer, Meeresfrucht, Shrimps, Krabben, Krebs, Krebsfleisch, Meeresfrüchte, Languste, Kaisergranat, Surimi, Krabbenfleisch
+T792100 | 5 | 0 | f | Miesmuschel, Jakobsmuschel, Venusmuschel, Muscheln, Muschel, Auster, Austern, Weinbergschnecke, Herzmuschel
+T020100 | 100 | 0 | f | Tintenfisch, Calamari, Oktopus, Kalmar, Sepia, Pulpo
+T861100 | 0 | 15 | f | Kaviar, Forellenkaviar, Lachskaviar, Fischrogen
+X416243 | 0 | 15 | g? | Gemüsebrühe, Gemüsefond, Edler Gemüsefond, Dashi, Pilzfond
+X411243 | 0 würfel=0 | 15 | mg? | Hühnerbrühe, Brühe, Fond, Heller Hühnerfond, Brühen und Fonds, Geflügelfond, Geflügelbrühe, Hühnerfond, Brauner Hühnerfond
+X412053 | 0 | 15 | mg? | Rinderbrühe, Fleischbrühe, Grundrezept einer Fleischbrühe, Kalbsbrühe, Kalbsfond, Wildfond, Brauner Kalbsfond, Heller Kalbsfond, Rinderfond, Bratensaft, Bratenfond, Knochenbrühe, Demi-glace, Jus, Rinderknochen, Suppenknochen, Knochen, Lammfond, Bratensauce
+X4A1000 | 0 | 15 | fg? | Fischfond, Edler Fischfond, Fischbrühe
+- | 0 | 15 | m?g? | Brühwürfel, Instantbrühe, Gemüsebrühwürfel, Brühpulver, Streuwürze, Maggi
+R468000 | 2 blatt=2 | 8 | ms | Gelatine, Blattgelatine, Aspik
+R143000 | 0 | 15 | g | Sojasauce, Sojasoße, Ketjap Manis, Teriyaki-Sauce, Misopaste, Hoisin-Sauce
+R143000 | 0 | 15 | fg | Austernsauce, Fischsauce, Garum, Trasi, Garnelenpaste
+- | 0 | 15 | fg? | Worcestersauce, Worcestershiresauce
+R132000 | 0 | 12 |  | Senf, Dijonsenf, Senfpulver, Senfsorten
+R141100 | 0 | 17 |  | Ketchup, Tomatenketchup, Chilisauce, Barbecuesauce, Sweet-Chili-Sauce, süße Chilisauce, Relish, Chutney, Mango-Chutney
+- | 0 | 15 | g? | Tabasco, Sambal Ulek, Sambal, Tamarinde, Harissa, Chilipaste, Tabascosauce
+Q991000 | 0 | 15 | e | Mayonnaise, Remoulade, Aioli
+Q991000 | 0 | 15 | el? | Salatcreme, Miracel Whip
+X372012 | 0 | 15 | ln | Pesto, Pesto alla genovese, Pesto rosso
+X320243 | 0 | 15 | gl | Béchamelsauce, Helle Saucen, Holländische Sauce, Hollandaise, Käsesauce
+R121000 | 0 | 12 |  | Essig, Weißweinessig, Rotweinessig, Balsamico, Aceto balsamico, Himbeeressig, Reisessig, Sherryessig, Apfelessig, Weinessig, Kräuteressig, Balsamico-Essig, Balsamessig, Obstessig
+P210000 | 0 | 15 | a | Weißwein, Riesling, Reiswein, Wein, Sekt, Champagner, Mirin, Prosecco, Cidre, Passum, Apfelwein, Weißweine
+P2A3000 | 0 | 15 | a | Rotwein, Rotweine
+P463000 | 0 | 15 | a | Portwein, Sherry, Madeirawein, Marsala, Noilly Prat, Wermut, Madeira, Eierlikör
+P153000 | 0 | 15 | ag | Bier, Weißbier, Pils, Altbier, Schwarzbier, Malzbier, Dunkles Bier, Biersorten
+P741000 | 0 | 15 | a | Rum, Cognac, Weinbrand, Kirschwasser, Calvados, Inländer-Rum, Orangenlikör, Whisky, Wodka, Grand Marnier, Crème de Cassis, Gin, Grappa, Likör, Cointreau, Obstbrand, Brandy, Kräuterlikör, Pernod, Ouzo, Anisschnaps, Tequila, Kahlúa, Kaffeelikör, Fruchtliköre, Batida de Côco, Himbeergeist, Obstbranntweine, Schnaps
+X9A6060 | 0 | 0 | gel | Crêpeteig, Pfannkuchenteig, Pfannkuchen, Palatschinken
+H011000 | 0 | 15 | l | Eiweißpulver, Proteinpulver
+P741000 | 0 | 15 | an? | Amaretto, Amarettolikör

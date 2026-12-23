@@ -1,0 +1,17 @@
+Brätspätzle @kw-1232 = a deep plate of clear golden beef broth with many small irregular strands of the same shape made of fine pale beige sausage meat, sprinkled with chopped flat-leaf parsley
+Fränkische Mehlspatzen @kw-30116 = a plate of separate firm rustic dumplings, each an irregular walnut-sized lump of pale yellow dough with small brown toasted bread cubes baked inside, lightly browned in butter, sprinkled with chopped parsley
+Gebratene Leberspätzle mit Ei @kw-1232 = an iron pan full of a loose heap of thin crinkled soft dark brown liver Spätzle, browned in butter, mixed with soft creamy pieces of yellow scrambled egg, sprinkled with chopped chives
+Krautspätzle @kw-1232 = a loose heap of thin crinkled pale yellow Spätzle mixed with soft pale golden shreds of cooked white sauerkraut cabbage and many small browned bacon cubes, on a plate
+Leberspätzle @kw-1232 = a loose heap of thin crinkled soft brown liver Spätzle, moist and glossy with melted butter, topped with golden brown fried onions and chopped chives, on a plate
+Leberspätzlekuchen @kw-1232 = a thick round pan-fried cake like a Spanish tortilla, made of a dense tangle of thin crinkled brown liver Spätzle bound with golden yellow egg, golden brown on top, one wedge cut out to show the brown Spätzle inside, on a plate
+Linsen-Spätzle-Gratin @kw-1232 = a white oval ceramic baking dish filled with Spätzle of the same short shape, small brown lentils, diced carrots and green leek rings, under a golden brown bubbling melted cheese crust
+Nussspätzle @kw-1232 = a loose heap of thin crinkled soft light brown nut Spätzle with fine dark flecks, moist and glossy with melted butter, sprinkled with chopped parsley and a few chopped hazelnuts, on a plate
+Pikante Spätzle-Gemüsepfanne mit Kabanossi @kw-1232 = an iron pan of Spätzle of the same short shape fried together with small slices of thin smoked kabanos sausage, diced red pepper, sliced mushrooms, small carrot pieces and tomato pieces, coated in a light creamy brown sauce
+Rosenkohl-Käsespätzle @kw-1680 = an iron pan of cheesy Spätzle of the same short shape with stringy melted Emmental cheese, mixed with halved roasted green Brussels sprouts, topped with thin crispy golden brown fried onions
+Spätzle mit Erbsen und Wurzeln @kw-1232 = pale yellow Spätzle of the same short shape lightly coated in cream sauce, mixed with green peas, small diced carrots and small strips of pink cooked ham, sprinkled with chopped chives, on a plate
+Tomatenspätzle @kw-1232 = a plate of Spätzle of the same short shape made from soft smooth salmon-orange tomato dough, moist and glossy with melted butter, a few small basil leaves on top
+Walnuss-Spätzle @kw-1232 = a plate of Spätzle of the same short shape made from light beige dough with fine brown flecks of ground walnut, tossed with chopped toasted walnuts and small fresh thyme leaves
+Wurstspätzle @kw-1232 = a plate of pale yellow Spätzle of the same short shape with many tiny pink cubes of cooked ham sausage and chopped parsley kneaded into the dough, glossy with melted butter
+Schupfnudeln mit Kraut = Schupfnudeln mit Kraut, finger-shaped German potato noodles with pointed ends, fried golden brown with sauerkraut and bacon, in a pan
+Strübli = funnel cake, a tangled flat round heap of thin crispy deep-fried batter strands, golden brown, dusted with powdered sugar, on a plate
+Tiroler Kasspatzln @kw-1680 = an iron pan of cheesy Spätzle of the same short shape with stringy melted mountain cheese, topped with thin crispy golden brown fried onions and chopped chives

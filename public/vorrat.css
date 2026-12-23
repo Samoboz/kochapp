@@ -1,0 +1,421 @@
+:root {
+  --glass: #ffffff;
+  --edge: #9dc4e4;
+  --chill: #dfeffb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='hell']) {
+    --glass: #4d789c;
+    --edge: #0d2236;
+    --chill: #214663;
+  }
+}
+
+:root[data-theme='dunkel'] {
+  --glass: #4d789c;
+  --edge: #0d2236;
+  --chill: #214663;
+}
+
+.areas {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.larder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.3rem;
+  padding-top: 0.5rem;
+}
+
+.larder > .empty {
+  justify-self: center;
+  width: min(100%, 34rem);
+}
+
+.empty .button {
+  margin-top: 1.1rem;
+}
+
+.stocking {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.7rem;
+  width: min(100%, 38rem);
+}
+
+.stocking .seek input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.hits:empty {
+  display: none;
+}
+
+.hits .pill {
+  min-height: 2.9rem;
+  padding-left: 0.55rem;
+}
+
+.hits .pill img {
+  width: 2rem;
+  height: 2rem;
+}
+
+.fridge {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem 1rem 0.2rem;
+}
+
+.fridge .small {
+  max-width: 44rem;
+  margin-top: 0.25rem;
+  color: inherit;
+}
+
+.board {
+  --stand: 4.9rem;
+  --glass-top: calc(var(--stand) + 0.45rem);
+  --row: 9.7rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr));
+  grid-auto-rows: var(--row);
+  margin: 0.5rem -1rem 0;
+  padding: 0 0.5rem;
+  background: repeating-linear-gradient(to bottom, transparent 0 var(--stand), var(--glass) var(--stand) var(--glass-top), var(--edge) var(--glass-top) calc(var(--glass-top) + 0.16rem), transparent calc(var(--glass-top) + 0.16rem) var(--row));
+}
+
+.frost .board {
+  --glass: var(--chill);
+}
+
+.jar {
+  display: grid;
+  grid-template-rows: var(--stand) auto;
+  justify-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: center;
+}
+
+.jar:focus-visible {
+  outline-offset: -3px;
+  border-radius: 1rem;
+}
+
+.stand {
+  position: relative;
+  align-self: end;
+  width: 4.5rem;
+}
+
+.stand img {
+  width: 100%;
+  margin-bottom: -0.18rem;
+  transform-origin: 50% 100%;
+  transition: transform 0.18s;
+}
+
+button.jar:hover .stand img {
+  transform: translateY(-0.3rem);
+}
+
+.stand i {
+  position: absolute;
+  right: -0.5rem;
+  bottom: 0.3rem;
+  min-width: 1.6rem;
+  padding: 0 0.35rem;
+  border-radius: 1rem;
+  background: var(--ink);
+  color: var(--page);
+  font: 700 0.86rem/1.6rem var(--head);
+}
+
+.tag {
+  position: relative;
+  display: grid;
+  align-content: start;
+  align-self: start;
+  justify-items: center;
+  min-width: 4.6rem;
+  max-width: calc(100% - 0.3rem);
+  margin-top: 0.2rem;
+  padding: 0.3rem 0.4rem 0.35rem;
+  border-radius: 0.45rem;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgb(16 36 58 / 0.18);
+}
+
+.tag b {
+  display: -webkit-box;
+  overflow: hidden;
+  max-width: 100%;
+  font: 700 0.95rem/1.15 var(--head);
+  hyphens: auto;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.tag small {
+  font-size: 0.82rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.strip .link,
+.remind .link {
+  flex: none;
+  white-space: nowrap;
+}
+
+.bald .tag {
+  background: var(--mark);
+}
+
+.offen .tag,
+.vorbei .tag {
+  background: var(--rose);
+}
+
+.offen .tag small {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.vorbei .stand img {
+  filter: saturate(0.45);
+}
+
+.landed .stand {
+  animation: land 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(-2.5rem);
+  }
+}
+
+.guest {
+  gap: 0.9rem;
+  padding: 1.75rem 1.25rem 0.8rem;
+}
+
+.guest > p {
+  max-width: 34rem;
+  font-size: 1.08rem;
+}
+
+.guest .board {
+  margin-inline: -1.25rem;
+}
+
+.ideas {
+  min-height: 16rem;
+}
+
+.ideas:has(> .small:only-child),
+.ideas:has(> .problem:only-child) {
+  min-height: 0;
+}
+
+.stock-sheet .when {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.stock-sheet .when label,
+.frost span {
+  font-weight: 600;
+}
+
+.stock-sheet .small:empty {
+  display: none;
+}
+
+.stock-sheet .pill {
+  background: var(--plain);
+}
+
+.stock-sheet .pill[aria-pressed='true'] {
+  background: var(--ink);
+}
+
+label.frost {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+dialog .frost input {
+  width: 1.9rem;
+  min-height: 0;
+  height: 1.9rem;
+  margin: 0.4rem 0.4rem;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.remind {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.3rem;
+  overflow: hidden;
+  padding: 1.2rem 1rem;
+  border-radius: 1.75rem;
+  background: var(--mark);
+}
+
+.what-soon {
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+}
+
+.what-soon ul {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.what-soon li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.what-soon .more {
+  display: block;
+}
+
+.what-soon .pic {
+  width: 2.6rem;
+  border-radius: 0.8rem;
+  background: var(--paper);
+}
+
+.what-soon b {
+  font: 700 1.08rem/1.2 var(--head);
+  overflow-wrap: anywhere;
+}
+
+.remind h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.remind .over {
+  align-items: baseline;
+}
+
+.remind .over .link {
+  min-height: 1.6rem;
+}
+
+.cookable:empty {
+  display: none;
+}
+
+.remind .dish small {
+  color: inherit;
+}
+
+.used-up {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.toast button {
+  min-height: 2rem;
+  margin: -0.3rem -0.4rem -0.3rem 0.7rem;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.toast.shown:has(button) {
+  pointer-events: auto;
+}
+
+@media (max-width: 23.5rem) {
+  .areas a {
+    font-size: 0.76rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .fridge {
+    padding: 1.6rem 1.75rem 0.8rem;
+  }
+
+  .board {
+    grid-template-columns: repeat(auto-fill, minmax(7.4rem, 1fr));
+    margin-inline: -1.75rem;
+    padding-inline: 1.25rem;
+  }
+
+  .twin {
+    grid-template-rows: auto auto auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .twin .level {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+
+  .twin .board {
+    grid-row: 3;
+  }
+
+  .twin .level:first-child .board {
+    margin-right: 0;
+  }
+
+  .twin .level + .level .board {
+    margin-left: 0;
+  }
+
+  .twin .level + .level > :not(.board) {
+    padding-left: 1.75rem;
+  }
+
+  .guest {
+    padding: 2.5rem 2.5rem 1rem;
+  }
+
+  .guest .board {
+    margin-inline: -2.5rem;
+  }
+
+  .remind {
+    grid-template-columns: 18rem minmax(0, 1fr);
+    gap: 2rem;
+    padding: 1.6rem 1.75rem;
+  }
+
+  .remind:has(.cookable:empty) {
+    grid-template-columns: minmax(0, 26rem);
+  }
+
+  .what-soon .button {
+    justify-self: start;
+  }
+}
