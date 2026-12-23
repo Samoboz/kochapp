@@ -11,7 +11,7 @@ Q890000 | 0 | 12 | m | Rindernierenfett, Talg, Knochenmark
 Q482000 | 0 | 12 | l? | Margarine
 Q120000 | 0 | 10 |  | Olivenöl
 Q180000 | 0 | 10 |  | Rapsöl, Pflanzliche Öle, Pflanzenöl, Öl, Sonnenblumenöl, Maiskeimöl, Frittieröl, Traubenkernöl, Distelöl, Bratöl, Speiseöl
-Q210000 | 0 | 10 |  | Erdnussöl
+Q210000 | 0 | 10 | n | Erdnussöl
 Q230000 | 0 | 10 |  | Sesamöl
 Q310000 | 0 | 10 | n | Walnussöl, Haselnussöl, Mandelöl
 Q250000 | 0 | 10 |  | Kürbiskernöl

@@ -26,7 +26,8 @@ for (const line of LIST.trim().split('\n')) {
 
 const DAY = 86_400_000;
 export const SOON = 3;
-const FORGET = 14;
+export const FORGET = 14;
+const LONG_MILK = /(?<![a-zäöüß])h[- ]?(?:voll|fett)?[- ]?milch|haltb|(?<![a-zäöüß])uht(?![a-zäöüß])/i;
 const RISKY = new Set(['Fleisch', 'Fisch']);
 
 export const today = () => new Intl.DateTimeFormat('sv-SE').format(new Date());
@@ -37,8 +38,10 @@ const keeps = (name, group) => (NAMES.has(name) ? NAMES.get(name) : (GROUPS.get(
 export const mustAsk = ({ name, group }) => keeps(name, group) === ASK;
 export const isRisky = ({ group }) => RISKY.has(group);
 
-export function estimate(name, group, bought) {
-  const days = keeps(name, group);
+export const isTooOld = (until, now = today()) => daysBetween(until, now) > FORGET;
+
+export function estimate(name, group, bought, label = '') {
+  const days = name === 'Milch' && LONG_MILK.test(label) ? 60 : keeps(name, group);
   return typeof days === 'number' ? addDays(bought, days) : null;
 }
 
@@ -57,7 +60,7 @@ export function isUsable(entry, now = today()) {
 
 export function isForgotten(entry, now = today()) {
   if (entry.frozen) return false;
-  if (entry.until) return daysBetween(entry.until, now) > FORGET;
+  if (entry.until) return isTooOld(entry.until, now);
   return daysBetween(entry.bought, now) > (mustAsk(entry) ? FORGET : 365);
 }
 

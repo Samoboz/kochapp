@@ -13,6 +13,8 @@ describe('Haltbarkeit schätzen', () => {
     assert.equal(estimate('Bohnen, grün', 'Gemüse', NOW), '2026-12-26');
     assert.equal(estimate('Nudeln', 'Vorrat', NOW), null);
     assert.equal(estimate('Omas Paste', 'Eigene', NOW), null);
+    for (const label of ['H-MILCH 3,5%', 'HALTB. MILCH 1,5', 'H-Vollmilch']) assert.equal(estimate('Milch', 'Milch und Eier', NOW, label), addDays(NOW, 60), label);
+    assert.equal(estimate('Milch', 'Milch und Eier', NOW, 'FRISCHE VOLLMILCH'), addDays(NOW, 7));
   });
   test('frisches Fleisch und frischer Fisch werden nie geschätzt', () => {
     for (const { name, group } of INGREDIENTS.filter((food) => ['Fleisch', 'Fisch'].includes(food.group))) assert.equal(estimate(name, group, NOW), null, name);

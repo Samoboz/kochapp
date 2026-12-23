@@ -112,14 +112,22 @@ const COUNTRIES = [
 ];
 const DISHES = /Küche|Tapas|Antipasti|Spaghetti|Tagliatelle|Risotto|Pizza|Gnocchi|Lasagne|Tiramisu|Pesto|küche/;
 
-export function countryOf({ categories: names }) {
+const LANDS = { türkisch: 'der Türkei', griechisch: 'Griechenland', italienisch: 'Italien', französisch: 'Frankreich', spanisch: 'Spanien', mexikanisch: 'Mexiko', indisch: 'Indien', chinesisch: 'China', thailändisch: 'Thailand', japanisch: 'Japan', österreichisch: 'Österreich', ungarisch: 'Ungarn', vietnamesisch: 'Vietnam', koreanisch: 'Korea', persisch: 'Persien', polnisch: 'Polen', portugiesisch: 'Portugal', russisch: 'Russland', indonesisch: 'Indonesien' };
+const DISH = '(?:\\p{L}+-?)?(?:[Kk]üche|[Gg]ericht|[Ss]pezialität|[Kk]lassiker|[Rr]ezept|[Ss]peise|[Dd]essert|[Ss]uppe|[Ss]alat|[Ee]intopf|[Cc]urry|[Kk]uchen|[Gg]ebäck|[Vv]orspeise|[Bb]rot|[Ss]auce|[Bb]eilage)';
+const SAID = Object.entries(LANDS).map(([land, name]) => {
+  const word = `(?<![\\p{L}-])(?:${land}|${land[0].toUpperCase()}${land.slice(1)})`;
+  return [land, new RegExp(`${word}e[rsnm]? (?:\\p{Ll}+ )?${DISH}|(?:stammt|kommt|ursprünglich|[Kk]lassiker|[Ss]pezialität|[Gg]ericht|[Rr]ezept)(?: \\p{Ll}+){0,2} aus ${name}(?!\\p{L})`, 'u'), new RegExp(`^${word}e[rsnm]? |(?:nach|auf) ${land}er? Art`, 'u')];
+});
+const landIn = ({ title, intro }) => SAID.find(([, , named]) => named.test(title))?.[0] ?? SAID.map(([land, said]) => [land, intro?.search(said) ?? -1]).filter(([, at]) => at >= 0).sort((a, b) => a[1] - b[1])[0]?.[0] ?? null;
+
+export function countryOf({ categories: names, title = '', intro = '' }) {
   const direct = names.filter((name) => /küche/i.test(name) && name !== 'Jüdische Küche');
   for (const list of [direct, names.filter((name) => DISHES.test(name))]) {
     const all = above(list, 6);
     const found = COUNTRIES.find(([, name]) => all.includes(name));
     if (found) return found[0];
   }
-  return null;
+  return landIn({ title, intro });
 }
 
 const EVENTS = {

@@ -550,13 +550,21 @@ button.pill {
 .sheet .foot {
   position: sticky;
   bottom: 0;
+  display: flex;
+  gap: 0.6rem;
   padding: 0.8rem 1.1rem calc(0.8rem + env(safe-area-inset-bottom));
   background: var(--page);
 }
 
 .sheet .foot .button {
-  width: 100%;
+  flex: 1 1 auto;
   min-height: 3.4rem;
+  padding-inline: 0.9rem;
+  white-space: nowrap;
+}
+
+.sheet .foot .main {
+  flex-grow: 3;
 }
 
 .recipe {
@@ -622,8 +630,30 @@ button.pill {
   flex: 1 1 7rem;
 }
 
-.keep {
+.plate .title .actions .quiet {
   background: var(--paper);
+}
+
+.plate .title .actions .button:last-child {
+  flex-basis: 14rem;
+}
+
+.adjust {
+  width: 100%;
+}
+
+.adjust[hidden] {
+  display: none;
+}
+
+.active .link {
+  min-height: 2.6rem;
+  padding-inline: 0.4rem;
+}
+
+.instead {
+  color: var(--ink);
+  font-size: 1rem;
 }
 
 .keep[aria-pressed='true'] .icon {

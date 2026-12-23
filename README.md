@@ -51,8 +51,8 @@ Nötig sind eine NVIDIA-Grafikkarte mit 8 GB und der Ordner `bildmodell` neben d
 
 ## Rezepte, Liste, Kochen
 
-- **Suche:** Was, woher, wann und worauf man achtet lassen sich frei verbinden. Hinter jedem Filter steht, wie viele Rezepte übrig bleiben.
-- **Passt zu deinem Vorrat:** vergleicht die Rezepte mit dem, was da ist. Grundzutaten wie Salz und Öl zählen nicht mit.
+- **Suche:** Was, woher, wann und worauf man achtet lassen sich frei verbinden. Hinter jedem Filter steht, wie viele Rezepte übrig bleiben. Ein Suchwort trifft am Anfang oder Ende eines Wortes, „Lauch“ findet also kein Knoblauch. Tippfehler werden berichtigt, und Karotten finden auch Möhren (`server/suche.js`).
+- **Passt zu deinem Vorrat:** vergleicht die Rezepte mit dem, was da ist. Grundzutaten wie Salz und Öl zählen nicht mit. Ähnliche Sorten wie Hähnchen und Hähnchenbrust gelten als gleich, Sammelbegriffe wie „Gewürze“ nicht (`public/gleich.js`).
 - **Einkaufsliste:** funktioniert auch ohne Konto. Haken ohne Verbindung bleiben auf dem Gerät und werden abgeglichen, sobald der PC erreichbar ist. Bei zwei Änderungen gewinnt die neuere.
 - **Kochmodus:** ein Schritt je Seite, Zeiten im Text werden zu Timern. Fehlt im Rezept der Wert für Umluft oder für Ober-/Unterhitze, rechnet die App mit 20 °C Unterschied und schreibt „Faustregel“ dazu.
 

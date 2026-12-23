@@ -1,38 +1,17 @@
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
+import { boughtIn, family } from '../public/gleich.js';
 import { INGREDIENTS } from '../public/zutaten.js';
+import { fold, openSearch, stem } from './suche.js';
 
 export const COURSES = ['hauptgericht', 'suppe', 'salat', 'nudeln', 'auflauf', 'snack', 'beilage', 'sosse', 'fruehstueck', 'dessert', 'backen'];
 export const TIMES = ['jetzt', 'fruehling', 'sommer', 'herbst', 'winter', 'grillen', 'ostern', 'weihnachten', 'party'];
 export const WISHES = ['schnell', 'einfach', 'kinder', 'vegetarisch', 'vegan', 'ohne-schwein', 'ohne-alkohol', 'proteinreich', 'lowcarb', 'keto', 'kalorienarm', 'ohne-gluten', 'ohne-laktose', 'ohne-nuesse'];
 const STAPLES = new Set(['Salz', 'Pfeffer', 'Gewürze', 'Öl', 'Olivenöl', 'Zucker', 'Essig', 'Mehl', 'Wasser', 'Speisestärke', 'Backpulver', 'Senf', 'Brühe']);
-const SAME = [
-  ['Hähnchen', 'Hähnchenbrust'],
-  ['Käse', 'Gouda', 'Edamer', 'Emmentaler', 'Butterkäse', 'Maasdamer', 'Cheddar', 'Tilsiter', 'Reibekäse'],
-  ['Butter', 'Margarine'],
-  ['Rindfleisch', 'Gulasch'],
-  ['Tomaten', 'Gehackte Tomaten', 'Passierte Tomaten'],
-  ['Schmand', 'Saure Sahne', 'Crème fraîche'],
-  ['Schinken', 'Speck'],
-];
-const FAMILY = new Map(SAME.flatMap((names) => names.map((name) => [name, names[0]])));
-const family = (name) => FAMILY.get(name) ?? name;
 const MEALS = ['hauptgericht', 'suppe', 'salat', 'nudeln', 'auflauf'];
 const FRUIT = new Set(INGREDIENTS.filter(({ group }) => group === 'Obst').map(({ name }) => name));
 const PAGE = 24;
 const ROW = 12;
-
-export const fold = (text) =>
-  text
-    .toLowerCase()
-    .replace(/[äöü]/g, (letter) => ({ ä: 'ae', ö: 'oe', ü: 'ue' })[letter])
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .replace(/ß/g, 'ss')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
-
-const stem = (word) => (word.length > 5 ? word.replace(/(?:en|er|n|e|s)$/, '') : word);
 
 export function writeRecipes(file, recipes) {
   const db = new DatabaseSync(file);
@@ -40,9 +19,10 @@ export function writeRecipes(file, recipes) {
   const add = db.prepare('INSERT INTO recipes (id, card, words, data) VALUES (?, ?, ?, ?)');
   for (const { id, title, score, data } of recipes) {
     const items = data.groups.flatMap((group) => group.items);
+    const others = boughtIn(data.groups).filter((item) => !item.name).length;
     const foods = [...new Set(items.map(({ name }) => name).filter((name) => name && !STAPLES.has(name)))];
     const { minutes, level, values, image, icons, own, courses, country, tags, months } = data;
-    const card = { id, title, score, minutes, level, values, image: image?.file ?? null, icons, own, courses, country, tags, months, foods };
+    const card = { id, title, score, minutes, level, values, image: image?.file ?? null, icons, own, courses, country, tags, months, foods, others };
     add.run(id, JSON.stringify(card), fold(items.map(({ text }) => text).join(' ')), JSON.stringify(data));
   }
   db.exec('COMMIT');
@@ -80,7 +60,7 @@ export function openRecipes(file, pictures = null, now = () => new Date()) {
   const one = db.prepare('SELECT data FROM recipes WHERE id = ?');
   const all = db.prepare('SELECT card, words FROM recipes').all().map(({ card, words }) => {
     const read = JSON.parse(card);
-    return { card: read, title: ` ${fold(read.title)}`, words: ` ${words}`, foods: read.foods.map(family) };
+    return { card: read, title: fold(read.title), words, foods: read.foods.map(family) };
   });
   const byId = new Map(all.map((entry) => [entry.card.id, entry]));
   let day = '';
@@ -119,21 +99,7 @@ export function openRecipes(file, pictures = null, now = () => new Date()) {
     return { found, counts };
   }
 
-  function search(entries, text) {
-    const words = fold(text).split(' ').filter(Boolean).map(stem).slice(0, 8);
-    if (!words.length) return entries;
-    const phrase = ` ${fold(text)}`;
-    return entries
-      .map((entry) => {
-        const inTitle = words.filter((word) => entry.title.includes(word)).length;
-        if (!words.every((word) => entry.title.includes(word) || entry.words.includes(word))) return null;
-        const start = words.filter((word) => entry.title.includes(` ${word}`)).length;
-        return { entry, rank: inTitle * 10 + start * 3 + (entry.title.includes(phrase) ? 12 : 0) + entry.card.score / 2 };
-      })
-      .filter(Boolean)
-      .sort((a, b) => b.rank - a.rank)
-      .map(({ entry }) => entry);
-  }
+  const lookFor = openSearch(all, INGREDIENTS.map(({ name }) => name));
 
   function matching(names) {
     const have = new Set([...names].map(family));
@@ -142,7 +108,8 @@ export function openRecipes(file, pictures = null, now = () => new Date()) {
       .map((entry) => {
         const foods = [...new Set(entry.foods)];
         const here = foods.filter((name) => have.has(name)).length;
-        return { entry, here, need: foods.length, share: here / foods.length };
+        const need = foods.length + entry.card.others;
+        return { entry, here, need, share: here / need };
       })
       .filter(({ here, share }) => here >= 3 && share >= 0.5)
       .sort((a, b) => b.share + b.here / 12 + b.entry.card.score / 40 - (a.share + a.here / 12 + a.entry.card.score / 40));
@@ -165,8 +132,9 @@ export function openRecipes(file, pictures = null, now = () => new Date()) {
         const foods = [...new Set(entry.foods)];
         const saves = foods.filter((name) => urgent.has(name)).map((name) => urgent.get(name)).sort((a, b) => a.days - b.days);
         const here = foods.filter((name) => have.has(name)).length;
-        const share = here / foods.length;
-        return { entry, here, need: foods.length, share, saves: saves.map(({ name }) => name), value: saves.reduce((sum, { days }) => sum + 1.25 - days / 8, 0) + share * 2.4 + entry.card.score / 40 + fits(entry, saves) };
+        const need = foods.length + entry.card.others;
+        const share = here / need;
+        return { entry, here, need, share, saves: saves.map(({ name }) => name), value: saves.reduce((sum, { days }) => sum + 1.25 - days / 8, 0) + share * 2.4 + entry.card.score / 40 + fits(entry, saves) };
       })
       .filter(({ saves, need, share }) => saves.length && need > 1 && share >= 0.3)
       .sort((a, b) => b.value - a.value);
@@ -196,8 +164,10 @@ export function openRecipes(file, pictures = null, now = () => new Date()) {
     find({ suche = '', ab = 0, only = null, names = null, soon = null, ...wanted }) {
       const matches = names && new Map((soon ? rescuing(soon, names) : matching(names)).map((match) => [match.entry, match]));
       const base = matches ? [...matches.keys()] : only ? only.map((id) => byId.get(id)).filter(Boolean) : ordered();
-      const { found, counts } = filter(search(base, suche), wanted);
-      return { count: found.length, counts, recipes: found.slice(ab, ab + PAGE).map((entry) => (matches ? asMatch(matches.get(entry)) : show(entry))) };
+      const looked = lookFor(suche);
+      const allowed = looked.found && new Set(base);
+      const { found, counts } = filter(looked.found ? looked.found.filter((entry) => allowed.has(entry)) : base, wanted);
+      return { count: found.length, counts, instead: looked.instead, recipes: found.slice(ab, ab + PAGE).map((entry) => (matches ? asMatch(matches.get(entry)) : show(entry))) };
     },
     start({ names, soon } = {}) {
       const meals = ordered().filter(({ card }) => card.courses.some((course) => MEALS.includes(course)) && !card.courses.includes('sosse'));

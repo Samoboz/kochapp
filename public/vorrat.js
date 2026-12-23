@@ -1,5 +1,7 @@
 import { addDays, daysBetween, estimate, isUsable, leftText, spanText, stateOf, today } from './haltbar.js';
+import { family, isLoose } from './gleich.js';
 import { newId } from './hilfen.js';
+import { wordKeys } from './kochen.js';
 import { call, data, take } from './speicher.js';
 
 const byDate = (a, b) => (a.until ?? '9').localeCompare(b.until ?? '9') || a.name.localeCompare(b.name, 'de');
@@ -16,9 +18,25 @@ export function urgent(entries = data.stock, now = today()) {
 }
 
 export function atHome(entries = data.stock, now = today()) {
-  const found = new Map();
-  for (const entry of entries) if (isUsable(entry, now) && !(found.get(entry.name) > entry.bought)) found.set(entry.name, entry.bought);
-  return found;
+  const exact = new Map();
+  const similar = new Map();
+  const keep = (found, key, entry) => !(found.get(key)?.bought > entry.bought) && found.set(key, entry);
+  for (const entry of entries) {
+    if (isLoose(entry.name) || !isUsable(entry, now)) continue;
+    keep(exact, entry.name, entry);
+    keep(similar, family(entry.name), entry);
+  }
+  return (name) => exact.get(name) ?? similar.get(family(name)) ?? null;
+}
+
+export function homeName({ name }, text) {
+  const said = wordKeys(text);
+  return wordKeys(name).every((word) => said.includes(word)) ? '' : `${name} `;
+}
+
+export function showTitle(text) {
+  const soon = urgent().length;
+  document.title = `${soon ? `(${soon}) ` : ''}${text ? `${text}, ` : ''}Kochapp`;
 }
 
 export const newEntry = ({ name, group }, count = 1) => ({ id: newId(), name: name.slice(0, 60), group, count, until: estimate(name, group, today()), sure: false, frozen: false, bought: today(), purchase: null });
@@ -48,5 +66,7 @@ export function daysLabel(entry, now = today()) {
 export function stockUp(foods, stock = data.stock) {
   const now = today();
   const names = new Set(stock.filter(({ bought }) => daysBetween(bought, now) <= 1).map(({ name }) => name));
-  return [...new Map(foods.map((food) => [food.name, food])).values()].filter(({ name }) => !names.has(name)).map((food) => newEntry(food));
+  const counts = new Map();
+  for (const { name, count = 1 } of foods) counts.set(name, Math.min(99, (counts.get(name) ?? 0) + count));
+  return [...new Map(foods.map((food) => [food.name, food])).values()].filter(({ name }) => !names.has(name)).map((food) => newEntry(food, counts.get(food.name)));
 }

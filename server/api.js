@@ -1,4 +1,5 @@
-import { daysBetween, isUsable, stateOf, today } from '../public/haltbar.js';
+import { isLoose } from '../public/gleich.js';
+import { daysBetween, isTooOld, isUsable, stateOf, today } from '../public/haltbar.js';
 import { SESSION_DAYS, nameKey } from './konten.js';
 import { passwordProblem, readLines, readName, readRecipeId, readSave, readStock } from './pruefen.js';
 import { COURSES, TIMES, WISHES } from './rezepte.js';
@@ -77,7 +78,7 @@ export function createApi(accounts, recipes) {
 
   const atHome = (user) => {
     const now = today();
-    const usable = accounts.stock(user).filter((entry) => isUsable(entry, now));
+    const usable = accounts.stock(user).filter((entry) => isUsable(entry, now) && !isLoose(entry.name));
     const soon = new Map();
     for (const entry of usable) if (stateOf(entry, now) === 'bald') soon.set(entry.name, Math.min(daysBetween(now, entry.until), soon.get(entry.name) ?? Infinity));
     return { names: new Set(usable.map(({ name }) => name)), soon };
@@ -197,6 +198,7 @@ export function createApi(accounts, recipes) {
       const user = signedIn(request);
       const entries = readStock(await readBody(request));
       if (!entries) throw new Refusal(400, 'Diese Zutat ist nicht vollständig.');
+      if (entries.some(({ until, sure, frozen }) => until && sure && !frozen && isTooOld(until))) throw new Refusal(400, 'Das Datum liegt zu weit zurück. Stimmt das Jahr?');
       whenFull(() => accounts.putStock(user, entries), STOCK_FULL);
       return { body: accounts.everything(user) };
     },

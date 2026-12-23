@@ -1,6 +1,6 @@
 import { pictureFile } from './bilder.js';
 import { searchFood } from './bon-seite.js';
-import { addDays, mustAsk, today } from './haltbar.js';
+import { FORGET, addDays, isTooOld, mustAsk, today } from './haltbar.js';
 import { $, element, food, icon, many, picture, showDate, soft, toast } from './hilfen.js';
 import { dish, fetchOnce, forgetPages } from './rezept-seiten.js';
 import { data } from './speicher.js';
@@ -32,7 +32,7 @@ async function change(work, redraw) {
 
 async function finish(entry, redraw) {
   if (!(await change(() => useUp(entry), redraw))) return;
-  toast(`${entry.name} ist aus dem Vorrat.`, { name: 'Rückgängig', work: () => change(() => put([entry]), redraw) });
+  toast(`Aus dem Vorrat genommen: ${entry.name}.`, { name: 'Rückgängig', work: () => change(() => put([entry]), redraw) });
 }
 
 function jar(entry, redraw) {
@@ -51,21 +51,27 @@ function jar(entry, redraw) {
 function edit(start, redraw) {
   const dialog = $('dialog');
   let entry = start;
-  let gone = false;
+  let after = null;
+  let wrong = false;
   const close = () => dialog.close();
+  const isChanged = () => JSON.stringify(entry) !== JSON.stringify(start);
   const ask = mustAsk(entry);
-  const date = element('input', { type: 'date', id: 'until' });
+  const date = element('input', { type: 'date', id: 'until', min: addDays(today(), -FORGET), max: '2099-12-31' });
   const note = element('p', { className: 'small' });
   const quick = element('div', { className: 'pills' });
   const frost = element('input', { type: 'checkbox', className: 'take', id: 'frost' });
   const when = element('div', { className: 'when' }, element('label', { htmlFor: 'until', textContent: 'Haltbar bis' }), date, quick);
   const count = element('output', { ariaLabel: 'Anzahl' });
   const draw = () => {
-    date.value = entry.until ?? '';
+    if (!wrong) date.value = entry.until ?? '';
+    note.className = wrong ? 'problem' : 'small';
+    note.role = wrong ? 'alert' : null;
     frost.checked = entry.frozen;
     when.hidden = entry.frozen;
     count.textContent = entry.count;
-    note.textContent = entry.frozen
+    note.textContent = wrong
+      ? 'Das Datum liegt zu weit zurück. Stimmt das Jahr?'
+      : entry.frozen
       ? 'Für Gefrorenes kommt keine Erinnerung.'
       : start.frozen
         ? 'Aufgetautes am besten innerhalb eines Tages verbrauchen.'
@@ -79,8 +85,9 @@ function edit(start, redraw) {
     quick.replaceChildren(
       ...QUICK.map(([name, days]) => {
         const until = addDays(today(), days);
-        const button = element('button', { type: 'button', className: 'pill', ariaPressed: String(entry.until === until), textContent: name });
+        const button = element('button', { type: 'button', className: 'pill', ariaPressed: String(!wrong && entry.until === until), textContent: name });
         button.addEventListener('click', () => {
+          wrong = false;
           entry = { ...entry, until, sure: true };
           draw();
           quick.children[QUICK.findIndex(([, other]) => other === days)].focus();
@@ -90,10 +97,13 @@ function edit(start, redraw) {
     );
   };
   date.addEventListener('change', () => {
+    wrong = Boolean(date.value) && (isTooOld(date.value) || date.value > date.max);
+    if (wrong) return draw();
     entry = date.value ? { ...entry, until: date.value, sure: true } : { ...entry, until: start.sure ? null : start.until, sure: false };
     draw();
   });
   frost.addEventListener('change', () => {
+    wrong = false;
     entry = frost.checked ? freeze(entry) : start.frozen ? thaw(entry) : { ...entry, frozen: false };
     draw();
   });
@@ -109,9 +119,8 @@ function edit(start, redraw) {
   closer.addEventListener('click', close);
   const used = element('button', { type: 'button', className: 'button quiet', textContent: 'Aufgebraucht' });
   used.addEventListener('click', () => {
-    gone = true;
+    after = () => finish(start, redraw);
     close();
-    finish(start, redraw);
   });
   const form = element(
     'form',
@@ -121,16 +130,23 @@ function edit(start, redraw) {
     note,
     element('label', { className: 'frost', htmlFor: 'frost' }, element('span', { textContent: 'Liegt im Gefrierfach' }), frost),
     element('div', { className: 'count' }, element('span', { textContent: 'Anzahl' }), stepper('−', 'Eins weniger', -1), count, stepper('+', 'Eins mehr', 1)),
-    element('div', { className: 'pair' }, used, element('button', { type: 'submit', className: 'button main', textContent: 'Fertig' })),
+    element('div', { className: 'pair' }, used, element('button', { type: 'submit', className: 'button main', textContent: 'Speichern' })),
     element('a', { className: 'link', href: `#suche?suche=${encodeURIComponent(entry.name.replace(/,.*/, ''))}`, textContent: `Rezepte mit ${entry.name}` }),
   );
+  form.noValidate = true;
+  form.addEventListener('submit', (event) => {
+    if (wrong) {
+      event.preventDefault();
+      return date.focus();
+    }
+    if (isChanged()) after = () => change(() => put([entry]), redraw);
+  });
   dialog.replaceChildren(form);
   dialog.onclick = (event) => {
-    if (event.target === dialog) close();
+    if (event.target === dialog && !isChanged() && !wrong) close();
   };
   dialog.onclose = async () => {
-    if (gone) return;
-    if (JSON.stringify(entry) !== JSON.stringify(start)) await change(() => put([entry]), redraw);
+    await after?.();
     $(`[data-entry="${start.id}"]`)?.focus({ preventScroll: true });
   };
   draw();
@@ -148,7 +164,7 @@ function addField(redraw) {
     if (!(await change(() => put([entry]), redraw))) return;
     landed = null;
     if (mustAsk(entry)) return edit(entry, redraw);
-    toast(`${entry.name} ist im Vorrat${entry.until ? `, hält geschätzt bis ${showDate(entry.until)}` : ''}.`);
+    toast(`Im Vorrat: ${entry.name}${entry.until ? `, geschätzt haltbar bis ${showDate(entry.until)}` : ''}.`);
     if (matchMedia('(hover: hover)').matches) $('.stocking input')?.focus({ preventScroll: true });
   };
   const found = () => (readTyped(input.value).name ? searchFood(readTyped(input.value).name).slice(0, 6) : []);

@@ -1,5 +1,6 @@
 import { element, food, icon, picture, toast } from './hilfen.js';
 import { forgetList } from './liste.js';
+import { choose, chosen } from './thema.js';
 import { changePassword, data, deleteAccount, register, signIn, signOut, signOutOthers } from './speicher.js';
 
 function field(label, properties, note = '') {
@@ -48,11 +49,18 @@ function form(button, fields, send, className = 'button main') {
 
 const NAME = { name: 'name', type: 'text', autocomplete: 'username', autocapitalize: 'off', spellcheck: false, maxLength: 30 };
 
-export function signPage(isNew, waiting, done) {
+export function signPage({ isNew, reason, done, swap, leave }) {
   const send = async ({ name, password }) => {
     await (isNew ? register : signIn)(name, password);
     await done();
   };
+  const other = element('a', { href: isNew ? '#anmelden' : '#konto-neu', textContent: isNew ? 'Anmelden' : 'Konto erstellen' });
+  other.addEventListener('click', (event) => {
+    event.preventDefault();
+    swap(other.getAttribute('href'));
+  });
+  const back = leave && element('button', { type: 'button', className: 'link back' }, icon('back'), 'Zurück');
+  back?.addEventListener('click', leave);
   return element(
     'section',
     { className: 'sign' },
@@ -60,33 +68,24 @@ export function signPage(isNew, waiting, done) {
     element(
       'div',
       { className: 'panel' },
+      back,
       element('h1', { tabIndex: -1, textContent: isNew ? 'Konto erstellen' : 'Anmelden' }),
-      element('p', { textContent: waiting ? 'Dein Bon wartet noch. Mit einem Konto bleibt die Zutatenliste gespeichert.' : isNew ? 'Damit siehst du deine Einkäufe am Handy und am PC.' : 'Schön, dass du wieder da bist.' }),
+      element('p', { textContent: reason ?? (isNew ? 'Damit bleiben Einkäufe, Vorrat, Einkaufsliste und gemerkte Rezepte gespeichert, am Handy und am PC.' : 'Schön, dass du wieder da bist.') }),
       form(isNew ? 'Konto erstellen' : 'Anmelden', [field('Name', NAME), field('Passwort', { name: 'password', type: 'password', autocomplete: isNew ? 'new-password' : 'current-password', maxLength: 200 }, isNew ? 'Mindestens 8 Zeichen. Nimm eins, das du sonst nirgends benutzt.' : '')], send),
-      element('p', { className: 'other' }, isNew ? 'Du hast schon ein Konto? ' : 'Noch kein Konto? ', element('a', { href: isNew ? '#anmelden' : '#konto-neu', textContent: isNew ? 'Anmelden' : 'Konto erstellen' })),
+      element('p', { className: 'other' }, isNew ? 'Du hast schon ein Konto? ' : 'Noch kein Konto? ', other),
     ),
   );
 }
 
 function colours() {
-  let now = 'auto';
-  try {
-    now = localStorage.getItem('koch-farben') ?? 'auto';
-  } catch {}
   return element(
     'fieldset',
     { className: 'choice' },
     element('legend', { textContent: 'Farben' }),
     [['auto', 'Wie das Gerät'], ['hell', 'Hell'], ['dunkel', 'Dunkel']].map(([value, text]) => {
-      const input = element('input', { type: 'radio', name: 'farben', value, checked: value === now });
-      input.addEventListener('change', () => {
-        try {
-          if (value === 'auto') localStorage.removeItem('koch-farben');
-          else localStorage.setItem('koch-farben', value);
-        } catch {}
-        if (value === 'auto') delete document.documentElement.dataset.theme;
-        else document.documentElement.dataset.theme = value;
-      });
+      const input = element('input', { type: 'radio', name: 'farben', value, checked: value === chosen() });
+      input.addEventListener('change', () => choose(value));
+      addEventListener('farben', () => (input.checked = value === chosen()));
       return element('label', {}, input, element('span', { textContent: text }));
     }),
   );
@@ -131,15 +130,15 @@ export function accountPage(left, redraw) {
         redraw();
       }),
     ),
+    out,
     part(
       'Konto löschen',
-      element('p', { textContent: 'Deine Einkäufe, dein Vorrat und die gemerkten Korrekturen werden gelöscht. Das lässt sich nicht rückgängig machen.' }),
+      element('p', { textContent: 'Deine Einkäufe, dein Vorrat, deine Einkaufsliste, die gemerkten Rezepte und Korrekturen werden gelöscht. Das lässt sich nicht rückgängig machen.' }),
       form('Konto endgültig löschen', [field('Passwort zur Bestätigung', { name: 'password', type: 'password', autocomplete: 'current-password', maxLength: 200 })], async ({ password }) => {
         await deleteAccount(password);
         forgetList();
         left('Dein Konto ist gelöscht.');
       }, 'button danger'),
     ),
-    out,
   );
 }

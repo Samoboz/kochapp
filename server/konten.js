@@ -152,10 +152,12 @@ export function openAccounts(file) {
 
   function stockUp(user, { id, date, items }) {
     const foods = new Map();
-    items.forEach(({ name, group, count }, place) => {
+    items.forEach(({ label, name, group, count }, place) => {
+      if (group === NO_FOOD) return;
       const same = foods.get(name);
-      if (same) same.count = Math.min(99, same.count + count);
-      else if (group !== NO_FOOD) foods.set(name, { id: `${id}-${place}`, name, group, count, until: estimate(name, group, date), sure: false, frozen: false, bought: date, purchase: id });
+      const until = estimate(name, group, date, label);
+      if (same) Object.assign(same, { count: Math.min(99, same.count + count), until: until && same.until ? [until, same.until].sort()[0] : same.until });
+      else foods.set(name, { id: `${id}-${place}`, name, group, count, until, sure: false, frozen: false, bought: date, purchase: id });
     });
     const fresh = [...foods.values()].filter((entry) => !isForgotten(entry));
     for (const old of readStock(user)) if (fresh.some((entry) => isReplaced(old, entry))) q.dropStock.run(user.id, old.id);

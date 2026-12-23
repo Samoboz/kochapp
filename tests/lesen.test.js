@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
 import { describe as sortIn } from '../rezepte/einordnen.js';
+import { countryOf } from '../rezepte/kategorien.js';
 import { amountOf, minutesOf, plain, readOwn, readPage, servingsOf } from '../rezepte/lesen.js';
 
 const page = (items, steps, { menge = '4 Personen', kategorien = [], alkohol = 'nein' } = {}) => ({
@@ -64,6 +65,15 @@ describe('Filter lassen im Zweifel lieber weg', () => {
     assert.ok(!tagsOf([...rice, '100 g [[Zutat:Nudeln|Nudeln]]'], ['Kochen.', 'Servieren.']).tags.includes('ohne-gluten'));
     assert.ok(!tagsOf([...rice, '50 g [[Zutat:Walnuss|Walnüsse]]'], ['Kochen.', 'Servieren.']).tags.includes('ohne-nuesse'));
     assert.ok(!tagsOf([...rice, '100 ml [[Zutat:Weißwein|Weißwein]]'], ['Kochen.', 'Servieren.']).tags.includes('ohne-alkohol'));
+  });
+  test('Nussöl und weiße Schokolade fallen aus den Allergiefiltern', () => {
+    for (const oil of ['Erdnussöl', 'Walnussöl', 'Haselnussöl']) assert.ok(!tagsOf([...rice, `2 EL [[Zutat:${oil}|${oil}]]`], ['Kochen.', 'Servieren.']).tags.includes('ohne-nuesse'), oil);
+    for (const line of ['100 g weiße [[Zutat:Schokolade|Schokolade]]', '100 g [[Zutat:Kuvertüre|weiße Kuvertüre]]']) assert.ok(!tagsOf([...rice, line], ['Kochen.', 'Servieren.']).tags.includes('ohne-laktose'), line);
+  });
+  test('das Land steht auch im Text', () => {
+    assert.equal(countryOf({ categories: [], title: 'Butter Chicken', intro: 'Butter Chicken ist eines der beliebtesten indischen Gerichte in Europa.' }), 'indisch');
+    assert.equal(countryOf({ categories: [], title: 'Türkischer Honig', intro: '' }), 'türkisch');
+    assert.equal(countryOf({ categories: [], title: 'Reistopf', intro: 'Schmeckt mit italienischen Kräutern.' }), null);
   });
   test('Muskatnuss und Kokosmilch stören nicht', () => {
     const { tags } = tagsOf([...rice, '[[Zutat:Muskatnuss|Muskatnuss]]', '200 ml [[Zutat:Kokosmilch|Kokosmilch]]'], ['Kochen.', 'Servieren.']);

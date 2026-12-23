@@ -6,22 +6,27 @@ import { lines, onList, sync } from './liste.js';
 import { padPage } from './notizblock.js';
 import { forgetPages, recipePage, recipesPage, searchPage } from './rezept-seiten.js';
 import { data, dropOld, load, moveOld, oldEntries, removePurchase } from './speicher.js';
+import { flip, isDark } from './thema.js';
 import { showTimers } from './timer.js';
 import { stockPage } from './vorrat-seite.js';
-import { urgent } from './vorrat.js';
+import { showTitle, urgent } from './vorrat.js';
 
 let message = '';
 let saveAfter = false;
 let ready = false;
-let back = '';
+let wish = null;
+let returnTo = '';
 const heights = new Map();
+history.scrollRestoration = 'manual';
+addEventListener('pagehide', () => (history.scrollRestoration = 'auto'));
+addEventListener('pageshow', () => (history.scrollRestoration = 'manual'));
 
 const go = (hash) => {
   if (location.hash === hash || (!hash && !location.hash)) show();
   else location.hash = hash;
 };
 const swap = (hash) => {
-  history.replaceState(null, '', hash || location.pathname + location.search);
+  history.replaceState({ inside: history.state?.inside ?? 0, key: Math.random() }, '', hash || location.pathname + location.search);
   show();
 };
 
@@ -41,7 +46,7 @@ function scanField() {
     try {
       const response = await fetch('beispiel.jpg');
       if (!response.ok) throw new Error('missing');
-      read(await response.blob());
+      read(await response.blob(), true);
     } catch {
       fail('Der Beispielbon konnte nicht geladen werden.');
     }
@@ -158,7 +163,8 @@ function purchasePage(id) {
     twice('Einkauf löschen', 'Wirklich löschen?', async () => {
       try {
         await removePurchase(id);
-        toast('Der Einkauf ist gelöscht, auch aus dem Vorrat.');
+        const kept = data.stock.filter((entry) => entry.purchase === id).map(({ name }) => name);
+        toast(kept.length ? `Der Einkauf ist gelöscht. Im Vorrat bleibt, was du selbst geändert hast: ${kept.join(', ')}.` : 'Der Einkauf ist gelöscht, auch aus dem Vorrat.');
         forgetPages();
         swap('#bons');
       } catch (error) {
@@ -179,10 +185,18 @@ async function afterSign() {
       return swap('#bon');
     }
   }
-  const target = back;
-  back = '';
+  const { work } = wish ?? {};
+  const target = returnTo;
+  wish = null;
+  returnTo = '';
   forgetPages();
-  swap(target);
+  try {
+    await work?.();
+  } catch (error) {
+    toast(error.message);
+  }
+  if (!target && history.state?.inside) history.back();
+  else swap(target);
 }
 
 function saved(id) {
@@ -206,15 +220,15 @@ function build() {
       leave: () => (dropDraft(), swap(data.user ? '#bons' : '#probe')),
     });
   }
-  if (['anmelden', 'konto-neu'].includes(page) && !data.user) return signPage(page === 'konto-neu', saveAfter && Boolean(hasDraft()), afterSign);
-  if (page === 'konto' && data.user) return accountPage((text) => (dropDraft(), swap(''), toast(text)), show);
+  if (['anmelden', 'konto-neu'].includes(page) && !data.user) return signPage({ isNew: page === 'konto-neu', reason: saveAfter && hasDraft() ? 'Dein Bon wartet noch. Mit einem Konto bleibt die Zutatenliste gespeichert.' : wish?.reason, done: afterSign, swap, leave: history.state?.inside ? () => history.back() : null });
+  if (page === 'konto' && data.user) return accountPage((text) => (dropDraft(), forgetPages(), swap(''), toast(text)), show);
   if (page === 'einkauf' && data.user) {
     const bought = purchasePage(id);
     if (bought) return bought;
   }
   if (page === 'rezept' && id) return recipePage(id, askAccount);
   if (page === 'kochen' && id) return cookPage(id, at);
-  if (page === 'suche') return searchPage(query, () => (setTimeout(askAccount), element('div')));
+  if (page === 'suche') return searchPage(query, () => (setTimeout(askFirst), element('div')));
   if (page === 'liste') return padPage(redrawPad);
   if (page === 'vorrat') return stockPage(redrawStock);
   if (page === 'bons' || page === 'probe' || message) return homePage();
@@ -227,9 +241,13 @@ function build() {
   return data.user ? recipesPage(go) : welcomePage();
 }
 
-function askAccount() {
-  back = location.hash;
-  toast('Dafür brauchst du ein Konto.');
+function askAccount(reason, work) {
+  wish = { reason, work };
+  go('#konto-neu');
+}
+
+function askFirst() {
+  returnTo = location.hash;
   swap('#konto-neu');
 }
 
@@ -273,22 +291,37 @@ function drawNav() {
   );
 }
 
+function themeButton() {
+  const button = element('button', { type: 'button', className: 'theme' });
+  const draw = () => {
+    const name = isDark() ? 'Helle Farben' : 'Dunkle Farben';
+    Object.assign(button, { ariaLabel: name, title: name });
+    button.replaceChildren(icon(isDark() ? 'sun' : 'moon'));
+  };
+  button.addEventListener('click', () => {
+    flip();
+    draw();
+  });
+  draw();
+  return button;
+}
+
 function show() {
   if ($('dialog').open) $('dialog').close();
   letSleep();
   const known = history.state?.inside;
-  if (!known) history.replaceState({ inside: ready ? 1 : 0, key: Math.random() }, '');
+  if (known === undefined) history.replaceState({ inside: ready ? 1 : 0, key: Math.random() }, '');
   if (location.hash !== '#bon') stopReading();
   if (!['#anmelden', '#konto-neu', '#bon'].includes(location.hash)) saveAfter = false;
+  if (!['#anmelden', '#konto-neu'].includes(location.hash)) [wish, returnTo] = [null, ''];
   const page = build();
   message = '';
   $('main').replaceChildren(page);
   document.body.dataset.page = page.classList[0];
   drawNav();
-  $('.konto').replaceChildren(data.user ? element('a', { className: 'face', href: '#konto', ariaLabel: `Konto von ${data.user.name}`, title: 'Konto', textContent: [...data.user.name][0].toUpperCase() }) : page.matches('.sign') ? '' : element('a', { className: 'link', href: '#anmelden', textContent: 'Anmelden' }));
+  $('.konto').replaceChildren(themeButton(), data.user ? element('a', { className: 'face', href: '#konto', ariaLabel: `Konto von ${data.user.name}`, title: 'Konto', textContent: [...data.user.name][0].toUpperCase() }) : page.matches('.sign') ? '' : element('a', { className: 'link', href: '#anmelden', textContent: 'Anmelden' }));
   const heading = $('main h1');
-  const soon = urgent().length;
-  document.title = `${soon ? `(${soon}) ` : ''}${heading && location.hash ? `${heading.textContent}, ` : ''}Kochapp`;
+  showTitle(heading && location.hash ? heading.textContent : '');
   if (ready) {
     const place = known !== undefined ? (heights.get(history.state.key) ?? 0) : 0;
     scrollTo(0, place);
@@ -342,6 +375,7 @@ document.addEventListener('visibilitychange', async () => {
   else if (changed && (!data.user || location.hash === '#bons')) show();
 });
 addEventListener('liste', drawNav);
+addEventListener('zurueck', () => (location.hash === '#liste' ? redrawPad() : drawNav()));
 addEventListener('online', sync);
 onList(() => (location.hash === '#liste' && !$('.write input')?.value ? redrawPad(document.activeElement?.closest('.write') ? 'write' : document.activeElement?.dataset.line) : drawNav()));
 

@@ -1,5 +1,6 @@
+import { boughtIn } from './gleich.js';
 import { newId } from './hilfen.js';
-import { countNoun, mainNoun, nounKey, shopText } from './kochen.js';
+import { countNoun, mainNoun, nounKey, scaled, shopText, showNumber, wordKeys } from './kochen.js';
 import { call, data, onTake, take } from './speicher.js';
 import { INGREDIENTS } from './zutaten.js';
 
@@ -92,24 +93,43 @@ function put(lines) {
 const stamp = (line) => Math.max(Date.now(), (line.at ?? 0) + 1);
 export const lines = () => state.lines.filter(({ gone }) => !gone).sort((a, b) => a.place - b.place || a.id.localeCompare(b.id));
 export const change = (ids, values) => put(state.lines.filter(({ id }) => ids.includes(id)).map((line) => ({ ...line, ...values, at: stamp(line) })));
-export const remove = (ids) => change(ids, { gone: true });
+export function remove(ids) {
+  const before = state.lines.filter(({ id }) => ids.includes(id));
+  change(ids, { gone: true });
+  return () => put(before.map((line) => ({ ...line, at: stamp({ at: Date.now() }) })));
+}
 
 const fresh = (values, index = 0) => ({ id: newId(), text: '', name: null, count: null, unit: null, recipe: null, heading: null, portions: null, place: Date.now() * 100 + index, done: false, gone: false, at: Date.now(), ...values });
 export const addOwn = (text, name) => put([fresh({ text, name })]);
 
-const WATER = /^(?:kaltes |warmes |heißes |lauwarmes |kochendes )?(?:Wasser|Kochwasser|Salzwasser|Eiswürfel|Eiswasser)\b/i;
 export const portionsOn = (recipe) => lines().find((line) => line.recipe === recipe)?.portions ?? null;
 export const isOn = (recipe) => lines().some((line) => line.recipe === recipe);
+
+const WEIGHED = ['kg', 'g', 'l', 'ml', 'cl', 'dl'];
+const plus = (a, b) => (a.length > 1 || b.length > 1 ? [a[0] + b[0], a.at(-1) + b.at(-1)] : [a[0] + b[0]]);
+
+function combined(items) {
+  const same = Map.groupBy(items, ({ text, name }) => `${name ?? ''}:${wordKeys(text).join(' ')}`);
+  return [...same.values()].map((all) => {
+    const units = new Map();
+    for (const item of all.filter(({ count }) => count)) {
+      const before = units.get(item.base ?? '');
+      const count = before && plus(before.count, item.count);
+      units.set(item.base ?? '', before ? { ...before, count, text: item.base ? before.text : countNoun(before.text, count.at(-1)) } : item);
+    }
+    return units.size ? [...units.values()].sort((a, b) => WEIGHED.includes(b.base) - WEIGHED.includes(a.base)) : [all[0]];
+  });
+}
 
 export function addRecipe({ id, title, servings, groups }, factor, showLine) {
   remove(lines().filter((line) => line.recipe === id).map((line) => line.id));
   const portions = servings.count ? Math.max(1, Math.round(servings.count * factor)) : null;
-  const items = groups.flatMap((group) => group.items).filter(({ text }) => !WATER.test(text));
-  put(items.map((item, index) => fresh({ text: showLine({ ...item, text: shopText(item.text, item.name) }, factor).slice(0, 260), name: item.name ?? null, count: item.count ? Math.round(item.count.at(-1) * factor * 1000) / 1000 : null, unit: item.base ?? null, recipe: id, heading: title.slice(0, 200), portions }, index)));
+  const items = combined(boughtIn(groups).map((item) => ({ ...item, text: shopText(item.text, item.name) })));
+  put(items.map(([item, ...others], index) => fresh({ text: [...[item, ...others].slice(0, -1).map((part) => scaled(part, factor).amount), showLine(others.at(-1) ?? item, factor)].join(' + ').slice(0, 260), name: item.name ?? null, count: item.count ? Math.round(item.count.at(-1) * factor * 1000) / 1000 : null, unit: item.base ?? null, recipe: id, heading: title.slice(0, 200), portions }, index)));
+  return items.length;
 }
 
 const BIG = { kg: ['g', 1000], l: ['ml', 1000], cl: ['ml', 10], dl: ['ml', 100] };
-const round = (number) => (Math.round(number * 100) / 100).toLocaleString('de-DE');
 
 export function byShelf(list) {
   const foods = new Map();
@@ -126,7 +146,7 @@ export function byShelf(list) {
       const [base, factor] = BIG[unit] ?? [unit ?? '', 1];
       sums.set(base, (sums.get(base) ?? 0) + count * factor);
     }
-    const total = [...sums].map(([unit, sum]) => (sum >= 1000 && ['g', 'ml'].includes(unit) ? `${round(sum / 1000)} ${unit === 'g' ? 'kg' : 'l'}` : `${round(sum)}${unit ? ` ${unit}` : ''}`)).join(' + ');
+    const total = [...sums].map(([unit, sum]) => (sum >= 1000 && ['g', 'ml'].includes(unit) ? `${showNumber(sum / 1000, unit === 'g' ? 'kg' : 'l')} ${unit === 'g' ? 'kg' : 'l'}` : `${showNumber(sum, unit)}${unit ? ` ${countNoun(unit, sum)}` : ''}`)).join(' + ');
     const alone = food.lines.length === 1 || !food.name;
     const shelf = groupOf(food.name) ?? 'Sonstiges';
     if (!shelves.has(shelf)) shelves.set(shelf, []);

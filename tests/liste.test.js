@@ -28,6 +28,26 @@ test('nach Regal werden gleiche Zutaten zusammengezählt', () => {
   assert.deepEqual(byRecipe(lines()).map(({ title }) => title), ['Gulasch', 'Zwiebelkuchen', null]);
 });
 
+test('doppelte Zutaten eines Rezepts stehen einmal da, ganze Namen bleiben', () => {
+  const item = (text, name, count, unit) => ({ text, name, ...(count ? { count: [count] } : {}), ...(unit ? { unit, base: unit } : {}) });
+  const curry = { id: 'kw-3', title: 'Butter Chicken', servings: { count: 4 }, groups: [
+    { title: 'Fleisch & Marinade', items: [item('Garam Masala', 'Gewürze', 1.5, 'TL'), item('Salz', 'Salz', 1, 'TL'), item('Zwiebel gewürfelt', 'Zwiebeln', 1), item('Kurkuma', 'Gewürze'), item('Butter', 'Butter', 50, 'g')] },
+    { title: 'Sauce', items: [item('Marinade'), item('Salz', 'Salz', 1, 'TL'), item('Zwiebel', 'Zwiebeln', 1), item('Kurkuma', 'Gewürze', 0.5, 'TL'), item('Butter', 'Butter', 2, 'EL')] },
+    { title: 'Marinade', items: [item('Marinade'), item('Wasserkastanien', null, 100, 'g'), item('lauwarmes Wasser')] },
+  ] };
+  const before = lines().map(({ id }) => id);
+  addRecipe(curry, 1, showLine);
+  const texts = lines().filter(({ id }) => !before.includes(id)).map(({ text }) => text);
+  assert.deepEqual(texts, ['1½ TL Garam Masala', '2 TL Salz', '2 Zwiebeln', '½ TL Kurkuma', '50 g + 2 EL Butter', '100 g Wasserkastanien']);
+  addRecipe({ ...curry, id: 'kw-4', title: 'Curry' }, 1, showLine);
+  assert.ok(byShelf(lines()).flatMap(({ entries }) => entries).some(({ text }) => text === '3 TL Garam Masala'));
+  const restore = remove(lines().filter(({ recipe }) => ['kw-3', 'kw-4'].includes(recipe)).map(({ id }) => id));
+  assert.equal(isOn('kw-3'), false);
+  restore();
+  assert.equal(isOn('kw-3'), true);
+  remove(lines().filter(({ recipe }) => ['kw-3', 'kw-4'].includes(recipe)).map(({ id }) => id));
+});
+
 test('abhaken und entfernen', () => {
   const [first] = byShelf(lines());
   change(first.entries[0].ids, { done: true });

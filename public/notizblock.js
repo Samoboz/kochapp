@@ -2,7 +2,8 @@ import { element, icon, many, showDate, toast, twice } from './hilfen.js';
 import { addOwn, byRecipe, byShelf, change, groupOf, lines, remove, status } from './liste.js';
 import { forgetPages } from './rezept-seiten.js';
 import { data } from './speicher.js';
-import { atHome, put, stockUp } from './vorrat.js';
+import { mustAsk } from './haltbar.js';
+import { atHome, homeName, put, readTyped, stockUp, useUp } from './vorrat.js';
 import { guess, isIngredient } from './zutaten.js';
 
 const KEY = 'koch-liste-ordnung';
@@ -26,30 +27,30 @@ export function padPage(redraw) {
   const sorted = order() === 'abteilung' ? byShelf(list) : byRecipe(list);
   const open = list.filter(({ done }) => !done).length;
 
+  const takeAway = (ids, text) => {
+    const restore = remove(ids);
+    redraw();
+    toast(text, { name: 'Rückgängig', work: () => (restore(), dispatchEvent(new Event('zurueck'))) });
+  };
+
   const entry = ({ ids, name, text, done }) => {
     const box = element('input', { type: 'checkbox', checked: done });
-    const row = element('label', { className: `entry${done ? ' done' : ''}` }, box, element('span', { className: 'what-text' }, element('span', { className: 'word', textContent: text })), !done && home.has(name) ? element('em', { textContent: 'noch da?', title: `Steht im Vorrat seit ${showDate(home.get(name))}` }) : null);
+    const stock = done ? null : home(name);
+    const row = element('label', { className: `entry${done ? ' done' : ''}` }, box, element('span', { className: 'what-text' }, element('span', { className: 'word', textContent: text })), stock ? element('em', { textContent: `${homeName(stock, text)}noch da?`, title: `Steht im Vorrat seit ${showDate(stock.bought)}` }) : null);
     box.addEventListener('change', () => {
       change(ids, { done: box.checked });
       redraw(ids[0]);
     });
     box.dataset.line = ids[0];
     const away = element('button', { type: 'button', className: 'away', ariaLabel: `${text} von der Liste nehmen` }, icon('close'));
-    away.addEventListener('click', () => {
-      remove(ids);
-      redraw();
-    });
+    away.addEventListener('click', () => takeAway(ids, `Von der Liste genommen: ${text}.`));
     return element('li', {}, row, away);
   };
 
   const heading = (part) => {
     if (!part.recipe) return element('h2', {}, element('span', { textContent: part.title ?? (sorted.length > 1 ? 'Außerdem' : 'Einkaufen') }));
     const away = element('button', { type: 'button', className: 'away', ariaLabel: `${part.title} ganz von der Liste nehmen` }, icon('close'));
-    away.addEventListener('click', () => {
-      remove(part.entries.flatMap(({ ids }) => ids));
-      toast(`${part.title} ist von der Liste genommen.`);
-      redraw();
-    });
+    away.addEventListener('click', () => takeAway(part.entries.flatMap(({ ids }) => ids), `Von der Liste genommen: ${part.title}.`));
     return element('h2', {}, element('a', { href: `#rezept/${part.recipe}`, textContent: part.title }), part.portions ? element('small', { textContent: ` für ${part.portions}` }) : null, away);
   };
 
@@ -80,22 +81,30 @@ export function padPage(redraw) {
 
   const done = list.filter((line) => line.done).map(({ id }) => id);
   const clear = element('button', { type: 'button', className: 'button quiet', textContent: 'Erledigtes wegräumen', disabled: !done.length });
-  clear.addEventListener('click', () => {
-    remove(done);
-    redraw();
-  });
+  clear.addEventListener('click', () => takeAway(done, 'Erledigtes ist weggeräumt.'));
 
-  const bought = data.user ? list.filter((line) => line.done && isIngredient(groupOf(line.name))).map(({ name }) => ({ name, group: groupOf(name) })) : [];
+  const bought = data.user ? list.filter((line) => line.done && isIngredient(groupOf(line.name))).map(({ name, text, recipe, unit, count }) => ({ name, group: groupOf(name), count: !recipe ? readTyped(text).count : unit || !count ? 1 : Math.min(99, Math.max(1, Math.ceil(count))) })) : [];
   const store = element('button', { type: 'button', className: 'button', textContent: 'Abgehaktes in den Vorrat' });
   store.addEventListener('click', async () => {
     store.disabled = true;
     const entries = stockUp(bought);
     try {
       if (entries.length) await put(entries);
-      remove(done);
+      const restore = remove(done);
       forgetPages();
-      toast(entries.length ? `${many(entries.length)} im Vorrat. Bei Fleisch und Fisch fehlt noch das Datum.` : 'Das steht schon alles im Vorrat.');
       redraw();
+      const open = entries.filter(mustAsk).map(({ name }) => name);
+      const undo = async () => {
+        restore();
+        try {
+          for (const entry of entries) await useUp(entry);
+        } catch (error) {
+          toast(error.message);
+        }
+        forgetPages();
+        dispatchEvent(new Event('zurueck'));
+      };
+      toast(entries.length ? `${many(entries.length)} im Vorrat, die Liste ist aufgeräumt.${open.length ? ` Hier fehlt noch das Datum: ${open.join(', ')}.` : ''}` : 'Das steht schon alles im Vorrat. Die Liste ist aufgeräumt.', { name: 'Rückgängig', work: undo });
     } catch (error) {
       store.disabled = false;
       toast(error.message);
@@ -114,7 +123,7 @@ export function padPage(redraw) {
       list.length ? null : element('p', { className: 'blank' }, 'Noch steht hier nichts. Schreib etwas auf oder such dir ein Rezept aus.'),
       write,
     ),
-    list.length ? element('div', { className: 'pair' }, bought.length ? store : null, clear, twice('Liste leeren', 'Wirklich alles löschen?', () => (remove(list.map(({ id }) => id)), redraw()), 'button quiet')) : element('a', { className: 'button', href: '#rezepte', textContent: 'Rezepte ansehen' }),
+    list.length ? element('div', { className: 'pair' }, bought.length ? store : null, clear, twice('Liste leeren', 'Wirklich alles löschen?', () => takeAway(list.map(({ id }) => id), 'Die Liste ist leer.'), 'button quiet')) : element('a', { className: 'button', href: '#rezepte', textContent: 'Rezepte ansehen' }),
     data.user ? null : element('p', { className: 'small' }, 'Ohne Konto bleibt die Liste nur auf diesem Gerät. ', element('a', { href: '#konto-neu', textContent: 'Konto erstellen' })),
   );
 }

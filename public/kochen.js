@@ -88,9 +88,11 @@ export function showNumber(number, base) {
   return `${whole || ''}${sign}`;
 }
 
+const OTHER_AMOUNT = /(?<!\p{L})(oder) (\d+(?:[.,]\d+)?)(?!\s*(?:[-–\/\d]|bis|cm|%|Min|Std))(\s?(?:kg|g|ml|cl|l)(?!\p{L}))?/gu;
 export function scaled({ count, unit = '', base, text, about }, factor = 1) {
   if (!count) return { amount: '', text };
   const now = count.map((number) => number * factor);
+  if (factor !== 1) text = text.replace(OTHER_AMOUNT, (_, word, number, unit = '') => `${word} ${showNumber(Number(number.replace(',', '.')) * factor, unit.trim())}${unit}`);
   const single = now.at(-1) <= 1;
   const amount = `${about ? 'ca. ' : ''}${now.map((number) => showNumber(number, base)).join('–')}${unit ? ` ${factor === 1 ? unit : agree(unit, single)}` : ''}`;
   return { amount, text: unit || factor === 1 ? text : agree(text, single) };
@@ -111,11 +113,17 @@ const KINDS = [
 ];
 
 const PACKS = /^(?:Dosen?|Packung(?:en)?|Päckchen|Zehen?|Scheiben?|Tassen?|Stangen?|Zweige?|Kopf|Köpfe|Knollen?|Kugeln?|Tafeln?|Stiele?|Stängel|Glas|Gläser|Tuben?|Rollen?|Becher|Beutel|Spritzer|Schuss|Tropfen|Messerspitzen?|Handvoll|Liter|Gramm|Kilo|Esslöffel|Teelöffel)$/;
-export const mainNoun = (text) => nouns(text.replace(/\(.*?\)/g, '')).find((word) => !PACKS.test(word)) ?? null;
+const PAIRS = /(?<!\p{L})(?:Garam Masala|Grana Padano|Sambal \p{L}+|(?:Kecap|Ketjap) \p{L}+|Pul Biber|Noilly Prat|Grand Marnier|Ras el Hanout|Crème \p{L}+|Lollo \p{L}+|Graved Lachs|(?:Rote|Gelbe) (?:Bete|Rüben?)|(?:Süße|Saure) Sahne)(?!\p{L})/iu;
+export const mainNoun = (text) => {
+  const plain = text.replace(/\(.*?\)/g, '');
+  return plain.match(PAIRS)?.[0].replace(/^./, (first) => first.toUpperCase()) ?? nouns(plain).find((word) => !PACKS.test(word)) ?? null;
+};
 export const nounKey = (text) => root(mainNoun(text) ?? text);
+export const wordKeys = (text) => (text.replace(/\(.*?\)/g, '').match(/\p{L}+/gu) ?? []).map((word) => (/^eier$/i.test(word) ? 'ei' : root(word)));
 export const countNoun = (noun, count) => agree(noun, count <= 1);
 
 const HANDWORK = /^(?:(?:sehr |ganz )?(?:fein|grob|frisch|klein|dünn|dick|leicht|gut)(?:e[rsnm]?)?,? )?(?:gewürfelt|gehackt|gepresst|geschält|geschnitten|geputzt|gewaschen|zerdrückt|zerlassen|geschmolzen|gehobelt|entkernt|entsteint|zerkleinert|gezupft|abgetropft|zimmerwarm|gestoßen|gemörsert|geviertelt|halbiert)e[rsnm]?,? /;
+const AFTERWARDS = / (?:(?:fein|grob|frisch|klein) )?(?:gepresst|gehackt|gewürfelt|geschält|geschnitten|zerdrückt|gehobelt|zerlassen|geschmolzen)$/;
 export function shopText(text, name) {
   if (/Pfeffer(?: aus der (?:Pfeffer)?mühle)?(?: nach .*)?$/i.test(text) && /gemahlen|mühle/i.test(text) && !/Salz/.test(text)) return 'Pfeffer';
   if (/Olivenöl\b/.test(text) && !/Butter|oder/.test(text)) return 'Olivenöl';
@@ -126,7 +134,7 @@ export function shopText(text, name) {
     .replace(/ (?:zum|zur|für (?:die|den|das)|nach (?:Belieben|Geschmack|Bedarf)|in (?:feine[nr]?|dünne[nr]?|kleine[nr]?|grobe[nr]?|Scheiben|Würfel|Ringe|Streifen)) ?.*$/i, '')
     .replace(/\bund und\b/g, 'und')
     .trim();
-  const bare = /^Gehackte Tomaten$|käse|hack/i.test(name ?? '') ? short : short.replace(/^((?:große|kleine|mittelgroße|frische|reife|rote|grüne|gelbe|weiße)[rsnm]? )?(.*)$/i, (_, size = '', rest) => size + rest.replace(HANDWORK, '')).replace(/^(?:große|mittelgroße) (?=Zwiebel|Karotte|Möhre|Ei\b|Eier)/, '');
+  const bare = /^Gehackte Tomaten$|käse|hack/i.test(name ?? '') ? short : short.replace(/^((?:große|kleine|mittelgroße|frische|reife|rote|grüne|gelbe|weiße)[rsnm]? )?(.*)$/i, (_, size = '', rest) => size + rest.replace(HANDWORK, '').replace(AFTERWARDS, '')).replace(/^(?:große|mittelgroße) (?=Zwiebel|Karotte|Möhre|Ei\b|Eier)/, '');
   return /\p{Lu}\p{L}/u.test(bare) && !/(?:-|\bvom|\bvon)$/.test(bare) ? bare : text;
 }
 

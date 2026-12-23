@@ -4,7 +4,7 @@ import { heatIn, ovenIn, scaled, showMinutes, timesIn } from './kochen.js';
 import { addRecipe, isOn, portionsOn } from './liste.js';
 import { call, data, keepRecipe } from './speicher.js';
 import { startTimer } from './timer.js';
-import { atHome, daysLabel, urgent } from './vorrat.js';
+import { atHome, daysLabel, homeName, showTitle, urgent } from './vorrat.js';
 
 export const COURSES = [
   ['hauptgericht', 'Hauptgerichte', 'haehnchen', 'rose'],
@@ -65,9 +65,14 @@ const linkTo = (wanted) => `#suche?${writeQuery(wanted)}`;
 
 const cache = new Map();
 export const forgetPages = () => cache.clear();
+const keyOf = (path) => `${data.user?.name ?? ''}|${path}`;
+const known = (path) => cache.get(keyOf(path));
 export async function fetchOnce(path) {
-  if (!cache.has(path)) cache.set(path, await call('GET', path));
-  return cache.get(path);
+  const key = keyOf(path);
+  if (cache.has(key)) return cache.get(key);
+  const answer = await call('GET', path);
+  cache.set(key, answer);
+  return answer;
 }
 
 const TINTS = ['corn', 'leaf', 'rose', 'sky', 'clay', 'lilac'];
@@ -182,7 +187,7 @@ export function recipesPage(go) {
       element('h1', { tabIndex: -1, textContent: 'Was kochst du heute?' }),
       count,
       searchBox('', (suche) => go(linkTo({ suche }))),
-      element('div', { className: 'pills' }, quick.map(([key, name]) => element('a', { className: 'pill', href: linkTo({ fuer: [key] }), textContent: name })), element('a', { className: 'pill', href: '#suche?' }, icon('sliders'), 'Alle Filter')),
+      element('div', { className: 'pills' }, quick.map(([key, name]) => element('a', { className: 'pill', href: linkTo({ fuer: [key] }), textContent: name })), element('a', { className: 'pill', href: '#suche?filter=offen' }, icon('sliders'), 'Alle Filter')),
       element('div', { className: 'shelf', ariaHidden: 'true' }, ['aubergine', 'nudeln', 'tomate', 'lachs', 'brokkoli', 'ei', 'paprika'].map((file) => food(file, false))),
     ),
     remind?.node,
@@ -232,7 +237,12 @@ export function searchPage(text, signIn) {
   const inner = element('div', { className: 'filters' });
   const close = element('button', { type: 'button', className: 'button main' });
   close.addEventListener('click', () => sheet.close());
-  sheet.append(inner, element('div', { className: 'foot' }, close));
+  const clear = element('button', { type: 'button', className: 'button quiet', textContent: 'Zurücksetzen' });
+  clear.addEventListener('click', () => {
+    clearFilters();
+    close.focus();
+  });
+  sheet.append(inner, element('div', { className: 'foot' }, clear, close));
   sheet.addEventListener('click', (event) => event.target === sheet && sheet.close());
 
   const heading = element('h1', { tabIndex: -1 });
@@ -245,9 +255,15 @@ export function searchPage(text, signIn) {
   open.addEventListener('click', () => sheet.showModal());
 
   const path = (from) => `rezepte?${writeQuery(wanted)}${from ? `&ab=${from}` : ''}`;
-  const reset = () => {
-    Object.assign(wanted, { ...EMPTY, fuer: [], mein: wanted.mein });
+  const hasFilters = () => Boolean(wanted.was || wanted.woher || wanted.wann || wanted.fuer.length);
+  const clearFilters = () => {
+    Object.assign(wanted, { was: null, woher: null, wann: null, fuer: [] });
     refresh();
+  };
+  const reset = () => {
+    wanted.suche = '';
+    box.querySelector('input').value = '';
+    clearFilters();
   };
 
   function choose(group, key) {
@@ -270,8 +286,20 @@ export function searchPage(text, signIn) {
           return node;
         }),
     );
-    note.replaceChildren(...[...new Set(wanted.fuer.map((wish) => RULES[wish]).filter(Boolean))].map((rule) => element('p', { textContent: rule })));
-    if (!found) return;
+    if (active.children.length > 1) {
+      const all = element('button', { type: 'button', className: 'link', textContent: 'Alle entfernen' });
+      all.addEventListener('click', clearFilters);
+      active.append(all);
+    }
+    clear.disabled = !hasFilters();
+    if (page.isConnected) showTitle(heading.textContent);
+    note.replaceChildren(...(found?.instead ? [element('p', { className: 'instead' }, `Zu „${wanted.suche}“ gibt es nichts. Du siehst Rezepte mit `, element('b', { textContent: `„${found.instead}“` }), '.')] : []), ...[...new Set(wanted.fuer.map((wish) => RULES[wish]).filter(Boolean))].map((rule) => element('p', { textContent: rule })));
+    if (!found) {
+      side.replaceChildren(...filterPanel(wanted, null, choose));
+      inner.replaceChildren(...filterPanel(wanted, null, choose));
+      close.textContent = 'Rezepte zeigen';
+      return;
+    }
     status.textContent = found.count === 1 ? '1 Rezept' : `${found.count.toLocaleString('de-DE')} Rezepte`;
     close.textContent = found.count ? `${status.textContent} zeigen` : 'Kein Rezept passt';
     side.replaceChildren(...filterPanel(wanted, found.counts, choose));
@@ -303,11 +331,11 @@ export function searchPage(text, signIn) {
 
   function nothing() {
     const only = wanted.mein && !wanted.suche && !wanted.was && !wanted.woher && !wanted.wann && !wanted.fuer.length;
-    const text = only ? { gemerkt: 'Tippe bei einem Rezept auf „Merken“, dann findest du es hier wieder.', vorrat: 'Lies einen Kassenbon ein oder trag deinen Vorrat ein. Danach stehen hier Rezepte, für die du das meiste schon da hast.', bald: 'Gerade läuft nichts ab, wofür es ein passendes Rezept gibt.' }[wanted.mein] : 'Nimm einen Filter heraus oder such nach einer einzelnen Zutat.';
+    const text = only ? { gemerkt: 'Tippe bei einem Rezept auf „Merken“, dann findest du es hier wieder.', vorrat: 'Lies einen Kassenbon ein oder trag deinen Vorrat ein. Danach stehen hier Rezepte, für die du das meiste schon da hast.', bald: 'Gerade läuft nichts ab, wofür es ein passendes Rezept gibt.' }[wanted.mein] : hasFilters() ? 'Nimm einen Filter heraus oder such nach einer einzelnen Zutat.' : 'Prüf die Schreibweise oder such nach einer einzelnen Zutat.';
     const node = element('div', { className: 'empty card' }, food(only && wanted.mein !== 'gemerkt' ? 'korb' : 'topf', false), element('h2', { textContent: only ? 'Hier ist noch nichts' : 'Dazu gibt es kein Rezept' }), element('p', { textContent: text }));
     if (only) node.append(element('a', { className: 'button', href: wanted.mein === 'gemerkt' ? '#rezepte' : '#vorrat', textContent: wanted.mein === 'gemerkt' ? 'Rezepte ansehen' : 'Zum Vorrat' }));
     else {
-      const button = element('button', { type: 'button', className: 'button', textContent: 'Filter zurücksetzen' });
+      const button = element('button', { type: 'button', className: 'button', textContent: !hasFilters() ? 'Suche zurücksetzen' : wanted.suche ? 'Alles zurücksetzen' : 'Filter zurücksetzen' });
       button.addEventListener('click', reset);
       node.append(button);
     }
@@ -319,8 +347,7 @@ export function searchPage(text, signIn) {
     history.replaceState(history.state, '', linkTo(wanted));
     const key = path(0);
     try {
-      const known = cache.has(key);
-      if (!known) list.classList.add('busy');
+      if (!known(key)) list.classList.add('busy');
       const answer = await fetchOnce(key);
       if (mine !== turn) return;
       found = answer;
@@ -338,21 +365,26 @@ export function searchPage(text, signIn) {
     wanted.suche = suche;
     refresh();
   };
+  const box = searchBox(wanted.suche, typed, typed);
   const page = element(
     'div',
     { className: 'finder' },
-    element('div', { className: 'finder-top' }, element('a', { className: 'link back', href: '#rezepte' }, icon('back'), 'Alle Kategorien'), searchBox(wanted.suche, typed, typed)),
+    element('div', { className: 'finder-top' }, element('a', { className: 'link back', href: '#rezepte' }, icon('back'), 'Alle Kategorien'), box),
     side,
     element('section', { className: 'results' }, element('div', { className: 'over' }, element('div', {}, heading, status), open), active, note, list, tail),
     sheet,
   );
   draw();
-  const known = cache.get(path(0));
-  if (known) {
-    found = known;
-    shown = known.recipes;
+  const ready = known(path(0));
+  if (ready) {
+    found = ready;
+    shown = ready.recipes;
     draw();
   } else refresh();
+  if (/(?:^|&)filter=offen/.test(text)) {
+    history.replaceState(history.state, '', linkTo(wanted));
+    setTimeout(() => open.offsetParent && !sheet.open && sheet.showModal());
+  }
   return page;
 }
 
@@ -432,9 +464,11 @@ export function recipePage(id, needAccount) {
   const draw = (recipe) => {
     const { servings } = recipe;
     const items = element('div', { className: 'items' });
-    const toList = element('button', { type: 'button', className: 'button main' });
+    const toList = element('button', { type: 'button', className: 'button quiet' });
+    const adjust = element('button', { type: 'button', className: 'button quiet adjust', hidden: true });
     const portion = element('output', {});
     const home = atHome();
+    if (!portionsOf.has(id) && servings.count && portionsOn(id)) portionsOf.set(id, portionsOn(id));
     const amountNow = () => portionsOf.get(id) ?? servings.count ?? 1;
     const refresh = () => {
       const factor = factorOf(recipe);
@@ -447,22 +481,26 @@ export function recipePage(id, needAccount) {
             {},
             entries.map((item) => {
               const { amount, text } = scaled(item, factor);
-              return element('li', {}, element('b', { textContent: amount }), element('span', {}, text, home.has(item.name) ? element('em', { textContent: 'im Vorrat', title: `Seit ${showDate(home.get(item.name))}` }) : null));
+              const stock = home(item.name);
+              return element('li', {}, element('b', { textContent: amount }), element('span', {}, text, stock ? element('em', { textContent: `${homeName(stock, text)}im Vorrat`, title: `Seit ${showDate(stock.bought)}` }) : null));
             }),
           ),
         ].filter(Boolean)),
       );
       const same = isOn(id) && (portionsOn(id) === null || portionsOn(id) === Math.round(amountNow()));
-      toList.replaceChildren(icon(same ? 'check' : 'list'), same ? 'Steht auf der Liste' : isOn(id) ? 'Liste anpassen' : 'Auf die Einkaufsliste');
+      toList.replaceChildren(icon(same ? 'check' : 'list'), same ? 'Zur Einkaufsliste' : isOn(id) ? 'Liste anpassen' : 'Auf die Einkaufsliste');
       toList.dataset.same = same ? 'ja' : '';
+      adjust.hidden = same || !isOn(id);
+      adjust.replaceChildren(icon('list'), `Einkaufsliste auf ${portion.textContent} anpassen`);
     };
-    toList.addEventListener('click', () => {
-      if (toList.dataset.same) return void (location.hash = '#liste');
-      addRecipe(recipe, factorOf(recipe), lineOf);
+    const write = () => {
+      const count = addRecipe(recipe, factorOf(recipe), lineOf);
       refresh();
       dispatchEvent(new Event('liste'));
-      toast(`${many(recipe.groups.flatMap((group) => group.items).length)} stehen auf deiner Einkaufsliste.`);
-    });
+      toast(`${many(count)} ${count === 1 ? 'steht' : 'stehen'} auf deiner Einkaufsliste.`);
+    };
+    toList.addEventListener('click', () => (toList.dataset.same ? void (location.hash = '#liste') : write()));
+    adjust.addEventListener('click', write);
     const step = (change) => () => {
       const next = amountNow() + change * (servings.kind === 'Stück' && servings.count >= 10 ? Math.max(1, Math.round(servings.count / 4)) : 1);
       if (next < 1 || next > 200) return;
@@ -481,12 +519,20 @@ export function recipePage(id, needAccount) {
       keep.replaceChildren(icon('heart'), kept ? 'Gemerkt' : 'Merken');
     };
     keep.addEventListener('click', async () => {
-      if (!data.user) return needAccount();
+      const save = async (kept) => {
+        await keepRecipe(id, kept);
+        forgetPages();
+        cache.set(keyOf(`rezepte/${id}`), recipe);
+      };
+      if (!data.user) {
+        return needAccount(`Mit einem Konto merkt sich die App „${recipe.title}“ für dich.`, async () => {
+          await save(true);
+          toast(`Gemerkt: ${recipe.title}.`);
+        });
+      }
       keep.disabled = true;
       try {
-        await keepRecipe(id, !data.saved.includes(id));
-        forgetPages();
-        cache.set(`rezepte/${id}`, recipe);
+        await save(!data.saved.includes(id));
         drawKeep();
       } catch (error) {
         toast(error.message);
@@ -512,13 +558,13 @@ export function recipePage(id, needAccount) {
             { className: 'title' },
             element('h1', { tabIndex: -1, textContent: recipe.title }),
             facts.length ? element('p', { className: 'facts' }, icon('clock'), facts.join(', ')) : null,
-            element('div', { className: 'actions' }, element('a', { className: 'button', href: `#kochen/${id}` }, icon('play'), 'Kochen'), keep),
+            element('div', { className: 'actions' }, element('a', { className: 'button main', href: `#kochen/${id}` }, icon('play'), 'Kochen'), keep, toList),
             recipe.intro ? element('p', { className: 'intro', textContent: recipe.intro }) : null,
             labels(recipe),
             values ? element('p', { className: 'small', textContent: `Etwa ${values.kcal} kcal, ${values.protein} g Eiweiß, ${values.carbs} g Kohlenhydrate und ${values.fat} g Fett je ${values.kind}, geschätzt.` }) : null,
           ),
         ),
-        element('section', { className: 'needs card' }, element('div', { className: 'over' }, element('h2', { textContent: 'Zutaten' }), element('div', { className: 'stepper' }, less, portion, more)), items, toList, safety(recipe)),
+        element('section', { className: 'needs card' }, element('div', { className: 'over' }, element('h2', { textContent: 'Zutaten' }), element('div', { className: 'stepper' }, less, portion, more)), adjust, items, safety(recipe)),
         element(
           'section',
           { className: 'steps' },
@@ -529,10 +575,10 @@ export function recipePage(id, needAccount) {
         sourceOf(recipe),
       ],
     );
-    document.title = `${recipe.title}, Kochapp`;
+    if (page.isConnected) showTitle(recipe.title);
   };
-  const known = cache.get(`rezepte/${id}`);
-  if (known) draw(known);
+  const ready = known(`rezepte/${id}`);
+  if (ready) draw(ready);
   else
     loadRecipe(id)
       .then(draw)

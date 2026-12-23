@@ -24,6 +24,8 @@ const ICONS = {
   minus: 'M5 12h14',
   plus: 'M5 12h14M12 5v14',
   play: 'M8 5.5v13l10-6.5z',
+  sun: 'M12 16.2a4.2 4.2 0 1 0 0-8.400 4.200 4.200 0 0 0 0 8.400zM12 3v1.800M12 19.200V21M3 12h1.800M19.200 12H21M5.600 5.600l1.300 1.300M17.100 17.100l1.300 1.300M18.400 5.600l-1.300 1.300M6.900 17.100l-1.300 1.300',
+  moon: 'M19.500 14.200A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700z',
   list: 'M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.2M4.5 12h.2M4.5 17.5h.2',
   pot: 'M5 10.5h14V16a3.5 3.5 0 0 1-3.5 3.5h-7A3.5 3.5 0 0 1 5 16zM2.5 12.5H5M19 12.5h2.5M9 4.5v2.800M12 3.5v3.800M15 4.5v2.800',
   jar: 'M7.5 3.500h9v3.200h-9zM8.500 6.700C6.800 7.600 6 8.800 6 10.500V18a2.500 2.500 0 0 0 2.500 2.500h7A2.500 2.500 0 0 0 18 18v-7.500c0-1.700-.8-2.900-2.500-3.800M6 11.500h12M6 16.500h12',
@@ -64,15 +66,20 @@ export const amount = ({ count, size }) => {
 
 export function twice(text, question, action, className = 'link danger') {
   const button = element('button', { type: 'button', className, textContent: text });
+  let wait = 0;
+  const calm = () => {
+    clearTimeout(wait);
+    delete button.dataset.sure;
+    button.textContent = text;
+  };
   button.addEventListener('click', () => {
     if (button.dataset.sure) return action(button);
     button.dataset.sure = 'ja';
     button.textContent = question;
+    clearTimeout(wait);
+    wait = setTimeout(calm, 5000);
   });
-  button.addEventListener('blur', () => {
-    delete button.dataset.sure;
-    button.textContent = text;
-  });
+  button.addEventListener('blur', calm);
   return button;
 }
 

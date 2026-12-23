@@ -1,4 +1,5 @@
 import { pictureFile } from './bilder.js';
+import { family, isLoose } from './gleich.js';
 import { $, element, food, icon, toast } from './hilfen.js';
 import { foodsIn, heatIn, scaled, timesIn } from './kochen.js';
 import { factorOf, forgetPages, loadRecipe, ovenText } from './rezept-seiten.js';
@@ -34,8 +35,8 @@ const needs = (items, factor) =>
   );
 
 function leftovers(items) {
-  const names = new Set(items.map(({ name }) => name).filter(Boolean));
-  const entries = [...new Map(Object.values(shelves()).flat().reverse().filter(({ name }) => names.has(name)).map((entry) => [entry.name, entry])).values()].reverse();
+  const names = new Set(items.map(({ name }) => name && family(name)).filter(Boolean));
+  const entries = [...new Map(Object.values(shelves()).flat().reverse().filter(({ name }) => names.has(family(name)) && !isLoose(name)).map((entry) => [entry.name, entry])).values()].reverse();
   if (!entries.length) return null;
   const toggle = (entry) => {
     const button = element('button', { type: 'button', className: 'pill', ariaPressed: 'false' }, food(pictureFile(entry.name, entry.group), false), entry.name);

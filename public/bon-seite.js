@@ -37,7 +37,7 @@ export function stopReading() {
   if (isReading()) dropDraft();
 }
 
-export async function read(blob) {
+export async function read(blob, sample = false) {
   dropDraft();
   const mine = job;
   setPhoto(blob);
@@ -58,6 +58,7 @@ export async function read(blob) {
       id: newId(),
       date: found.date ?? today(),
       fresh: true,
+      sample,
       items: found.items.map((item) => {
         const { name, group, sure } = translate(item.name, data.learned);
         return { ...item, label: item.name, name, group, sure, taken: isIngredient(group), changed: false };
@@ -179,6 +180,7 @@ export function checkPage({ saved, needAccount, leave }) {
       { className: 'work' },
       element('div', { className: 'top' }, element('h1', { tabIndex: -1, textContent: draft.shop ?? 'Dein Einkauf' }), element('label', {}, 'Gekauft am ', date)),
       element('p', { className: `state ${good ? 'good' : 'warn'}` }, icon(good ? 'check' : 'alert'), element('span', { textContent: state }), draft.total === null ? null : element('b', { textContent: `${money(draft.total)} €` })),
+      draft.sample ? element('p', { className: 'small', textContent: 'Das ist ein Beispielbon. Übernimmst du ihn, stehen seine Zutaten in deinem Vorrat.' }) : null,
       lists,
       element('div', { className: 'savebar' }, problem, twice('Verwerfen', 'Wirklich?', leave, 'button quiet'), save),
     ),

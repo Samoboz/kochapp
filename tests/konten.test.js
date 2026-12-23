@@ -145,11 +145,12 @@ describe('Vorrat', () => {
 
   test('alte Bons füllen nichts nach, neue ersetzen Überholtes', async () => {
     const tom = await signUp(app, 'Tom');
-    await tom.send('POST', 'einkaeufe', { purchases: [purchase('einkauf-alt', { date: day(-60) })] });
+    const items = [item('Milch', 'Milch und Eier')];
+    await tom.send('POST', 'einkaeufe', { purchases: [purchase('einkauf-alt', { date: day(-60), items })] });
     assert.deepEqual(await stockOf(tom), []);
-    await tom.send('POST', 'einkaeufe', { purchases: [purchase('einkauf-vor', { date: day(-10) })] });
+    await tom.send('POST', 'einkaeufe', { purchases: [purchase('einkauf-vor', { date: day(-10), items })] });
     assert.equal((await stockOf(tom)).length, 1);
-    await tom.send('POST', 'einkaeufe', { purchases: [purchase('einkauf-neu', { date: day(0) })] });
+    await tom.send('POST', 'einkaeufe', { purchases: [purchase('einkauf-neu', { date: day(0), items })] });
     assert.deepEqual((await stockOf(tom)).map((entry) => entry.purchase), ['einkauf-neu']);
   });
 
@@ -176,8 +177,15 @@ describe('Vorrat', () => {
 
   test('lange Vergessenes räumt sich weg', async () => {
     const ida = await signUp(app, 'Ida');
-    await ida.send('POST', 'vorrat', { entries: [own('lange-her', { until: day(-20) }), own('noch-da-1')] });
+    await ida.send('POST', 'vorrat', { entries: [own('lange-her', { until: day(-20), sure: false }), own('noch-da-1')] });
     assert.deepEqual((await stockOf(ida)).map(({ id }) => id), ['noch-da-1']);
+  });
+
+  test('ein Datum mit falschem Jahr wird abgelehnt statt still gelöscht', async () => {
+    const noah = await signUp(app, 'Noah');
+    const { status, body } = await noah.send('POST', 'vorrat', { entries: [own('selbst-eins', { until: day(-360), sure: true })] });
+    assert.deepEqual([status, body.error], [400, 'Das Datum liegt zu weit zurück. Stimmt das Jahr?']);
+    assert.equal((await noah.send('POST', 'vorrat', { entries: [own('selbst-eins', { until: day(-3), sure: true })] })).status, 200);
   });
 
   test('unvollständige Einträge werden abgelehnt', async () => {

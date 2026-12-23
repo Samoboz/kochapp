@@ -4,20 +4,22 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, describe, test } from 'node:test';
 import { createApp } from '../server.js';
-import { fold, openRecipes, writeRecipes } from '../server/rezepte.js';
+import { openRecipes, writeRecipes } from '../server/rezepte.js';
+import { fold, strength } from '../server/suche.js';
 
 const folder = mkdtempSync(join(tmpdir(), 'kochapp-'));
 const file = join(folder, 'rezepte.db');
-const recipe = (id, title, { score = 5, courses = ['hauptgericht'], country = null, tags = [], months = [], names = [], image = null } = {}) => ({
+const recipe = (id, title, { score = 5, courses = ['hauptgericht'], country = null, tags = [], months = [], names = [], others = [], image = null } = {}) => ({
   id,
   title,
   score,
-  data: { id, title, own: id.startsWith('eigen-'), courses, country, tags, months, minutes: 30, level: 'leicht', values: null, image, icons: [], groups: [{ title: '', items: names.map((name) => ({ text: name, name })) }], steps: [{ title: '', steps: ['Kochen.'] }] },
+  data: { id, title, own: id.startsWith('eigen-'), courses, country, tags, months, minutes: 30, level: 'leicht', values: null, image, icons: [], groups: [{ title: '', items: [...names.map((name) => ({ text: name, name })), ...others.map((text) => ({ text }))] }], steps: [{ title: '', steps: ['Kochen.'] }] },
 });
 writeRecipes(file, [
   recipe('kw-1', 'Kartoffelsuppe', { courses: ['suppe'], country: 'deutsch', tags: ['vegetarisch', 'winter'], months: [12, 1], names: ['Kartoffeln', 'Möhren', 'Lauch', 'Salz'] }),
   recipe('kw-2', 'Hähnchen mit Reis', { tags: ['proteinreich', 'schnell'], names: ['Hähnchen', 'Reis', 'Paprika', 'Zwiebeln', 'Öl'], score: 8 }),
   recipe('kw-3', 'Gemüsecurry', { country: 'indisch', tags: ['vegan', 'vegetarisch', 'schnell'], names: ['Kokosmilch', 'Paprika', 'Reis', 'Kartoffeln'] }),
+  recipe('kw-4', 'Zitronengrassuppe', { score: 1, names: ['Kokosmilch', 'Paprika', 'Reis'], others: ['Zitronengras', 'kaltes Wasser'] }),
   recipe('eigen-bowl', 'Bowl mit Käse', { tags: ['vegetarisch'], names: ['Gouda', 'Reis', 'Paprika'] }),
 ]);
 const book = openRecipes(file, folder, () => new Date('2026-12-22T12:00:00Z'));
@@ -36,13 +38,29 @@ after(async () => {
 
 describe('Suche', () => {
   test('ohne Angaben kommen alle, die besten zuerst', () => {
-    assert.equal(find({}).count, 4);
+    assert.equal(find({}).count, 5);
     assert.equal(ids({})[0], 'kw-2');
   });
   test('Titel und Zutaten, auch gebeugt und klein geschrieben', () => {
     assert.deepEqual(ids({ suche: 'kartoffeln' }), ['kw-1', 'kw-3']);
     assert.deepEqual(ids({ suche: 'hähnchen paprika' }), ['kw-2']);
     assert.deepEqual(ids({ suche: 'Pizza' }), []);
+  });
+  test('Treffer am Wortanfang und am Wortende, nicht mitten in fremden Wörtern', () => {
+    const cases = [['lauch', 'lauchstange', true], ['lauch', 'knoblauch', false], ['ei', 'weisser', false], ['eis', 'vanilleeis', true], ['eis', 'basmatireis', false], ['wein', 'rotwein', true], ['wein', 'schweinefilet', false], ['kaese', 'schafskaese', true], ['nudel', 'bandnudeln', true], ['mett', 'limetten', false], ['ente', 'entenbrust', true]];
+    for (const [word, token, fits] of cases) assert.equal(strength(word, token) > 0, fits, `${word} in ${token}`);
+  });
+  test('andere Wörter für dasselbe und Tippfehler', () => {
+    assert.deepEqual(ids({ suche: 'Karotten' }), ['kw-1']);
+    assert.equal(find({ suche: 'Karotten' }).instead, null);
+    assert.deepEqual([ids({ suche: 'Hänchen' }), find({ suche: 'Hänchen' }).instead], [['kw-2'], 'Hähnchen']);
+    assert.deepEqual([find({ suche: 'xyzabc' }).count, find({ suche: 'xyzabc' }).instead], [0, null]);
+    assert.deepEqual(ids({ suche: 'Hähnchen mit Paprika' }), ['kw-2']);
+  });
+  test('alles da nur, wenn auch unbekannte Zutaten zählen', () => {
+    const names = new Set(['Kokosmilch', 'Paprika', 'Reis', 'Kartoffeln']);
+    assert.deepEqual(find({ names }).recipes.filter(({ id }) => id === 'kw-3').map(({ here, need }) => [here, need]), [[4, 4]]);
+    assert.deepEqual(find({ names }).recipes.filter(({ id }) => id === 'kw-4').map(({ here, need }) => [here, need]), [[3, 4]]);
   });
   test('Umlaute', () => assert.equal(fold('Köfte à la Straße'), 'koefte a la strasse'));
   test('Filter lassen sich verbinden', () => {
@@ -92,7 +110,7 @@ describe('Rezepte über den Server', () => {
     writeFileSync(join(folder, 'kw-3.webp'), 'bild');
     assert.equal(await read(), true);
     const { recipes } = await (await fetch(`${base}/api/rezepte`)).json();
-    assert.deepEqual(recipes.map(({ picture }) => picture), [true, false, false, false]);
+    assert.deepEqual(recipes.map(({ picture }) => picture), [true, false, false, false, false]);
     assert.equal(recipes[0].id, 'kw-3');
     assert.equal((await fetch(`${base}/gerichtbilder/kw-3.webp`)).headers.get('content-type'), 'image/webp');
     for (const path of ['kw-1.webp', '..%2frezepte.db', 'rezepte.db']) assert.equal((await fetch(`${base}/gerichtbilder/${path}`)).status, 404, path);
